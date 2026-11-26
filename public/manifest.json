@@ -1,0 +1,18 @@
+{
+  "name": "Tashkent Bento & Budget — AI Dorm Kitchen",
+  "short_name": "Tashkent Bento",
+  "description": "Notebook-safe 3-meal student dorm planner, fractional fridge tracker, and 300k UZS budget manager.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F8",
+  "theme_color": "#164E3F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
