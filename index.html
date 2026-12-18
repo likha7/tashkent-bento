@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Barakah Prep — Halal Uzbek &amp; Fast-Prep Cooking App</title>
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-input: #F2EEE6;
+      --forest: #14532D;
+      --forest-dark: #0F3F22;
+      --forest-light: #1B6B3B;
+      --sage: #E6EFE8;
+      --sage-border: #BDD6C4;
+      --orange: #C2410C;
+      --orange-dark: #9A3412;
+      --orange-soft: #FDECE5;
+      --text-main: #18231B;
+      --text-muted: #5C6B60;
+      --text-light: #87948A;
+      --border: #E7E1D6;
+      --gold: #D99426;
+      --gold-soft: #FDF5E4;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(20, 40, 26, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 40, 26, 0.09);
+      --nav-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #E9E4DA;
+      color: var(--text-main);
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered Mobile Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 50px rgba(20, 40, 26, 0.16);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 460px) {
+      body {
+        padding: 16px 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        max-height: 860px;
+        height: calc(100vh - 32px);
+        border-radius: 34px;
+        border: 6px solid #1C231E;
+        overflow: hidden;
+      }
+    }
+
+    /* Global Compact Top Utility Bar with Language Switcher */
+    .global-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 9px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -0.2px;
+    }
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--forest);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.25);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .lang-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.28);
+    }
+
+    /* Scrollable Viewport */
+    .screen-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-height) + 22px);
+      scroll-behavior: smooth;
+    }
+    .screen-viewport::-webkit-scrollbar { width: 4px; }
+    .screen-viewport::-webkit-scrollbar-thumb { background: #D3CCC0; border-radius: 4px; }
+
+    .screen {
+      display: none;
+      padding: 14px 16px 12px;
+      animation: fadeIn 0.2s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Headers */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .top-bar h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
+    }
+    .top-bar-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .top-bar-center h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.fav-active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* Badges & Search */
+    .halal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--sage-border);
+      white-space: nowrap;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--forest);
+      background: var(--bg-card);
+    }
+    .search-box input::placeholder { color: var(--text-light); }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 13px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-pill.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(20, 83, 45, 0.25);
+    }
+
+    /* Photos */
+    .recipe-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Recipe Cards */
+    .recipe-list { display: flex; flex-direction: column; gap: 14px; }
+    .recipe-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .recipe-card:active { transform: scale(0.985); }
+    .recipe-card-img {
+      position: relative;
+      height: 152px;
+      background: var(--sage);
+      overflow: hidden;
+    }
+    .recipe-card-img svg { width: 100%; height: 100%; display: block; }
+    .card-tag-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .card-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.95);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .card-chip.fast { background: var(--orange); color: #FFFFFF; }
+    .recipe-card-body { padding: 12px 14px 14px; }
+    .recipe-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      letter-spacing: -0.2px;
+    }
+    .recipe-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .recipe-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #C2C8C3; }
+    .star-text { color: #B47412; font-weight: 800; }
+    .stock-pill-mini {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Strong Hierarchy Action Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      letter-spacing: -0.1px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 5px 15px rgba(20, 83, 45, 0.28);
+    }
+    .btn-primary:hover { background: var(--forest-dark); }
+    .btn-orange {
+      background: var(--orange);
+      color: #FFFFFF;
+      box-shadow: 0 5px 15px rgba(194, 65, 12, 0.28);
+    }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-sage {
+      background: var(--sage);
+      color: var(--forest);
+      border: 1px solid var(--sage-border);
+      box-shadow: none;
+    }
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: none;
+    }
+
+    /* Recipe Detail Screen */
+    .detail-hero {
+      width: 100%;
+      height: 210px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      background: var(--sage);
+    }
+    .detail-hero svg { width: 100%; height: 100%; display: block; }
+    .detail-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-input);
+      color: var(--text-main);
+    }
+    .meta-pill.green { background: var(--sage); color: var(--forest); }
+    .meta-pill.gold { background: var(--gold-soft); color: #9A5F0A; }
+    .detail-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+    .detail-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; }
+    .section-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ingredient-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .ing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .ing-pill.in-stock {
+      background: var(--sage);
+      border-color: var(--sage-border);
+      color: var(--forest);
+    }
+    .ing-pill .ing-price { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .steps-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .step-preview-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--bg-input);
+      font-size: 12.5px;
+    }
+    .step-preview-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .detail-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+
+    /* Step-by-Step Cooking Mode */
+    .cook-progress-track { display: flex; gap: 6px; margin-bottom: 14px; }
+    .cook-progress-seg {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #E5DFD4;
+      transition: background 0.25s;
+    }
+    .cook-progress-seg.done { background: var(--forest); }
+    .cook-progress-seg.current { background: var(--orange); }
+    .cook-visual {
+      width: 100%;
+      height: 196px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: var(--sage);
+      box-shadow: var(--shadow-sm);
+    }
+    .cook-visual svg { width: 100%; height: 100%; display: block; }
+    .cook-instruction-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cook-step-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .cook-step-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+    .cook-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--forest);
+      background: var(--bg-cream);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 600;
+    }
+    .timer-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .timer-circle-box {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-svg { width: 126px; height: 126px; transform: rotate(-90deg); }
+    .timer-bg-ring { fill: none; stroke: #E5E0D6; stroke-width: 8; }
+    .timer-fg-ring {
+      fill: none;
+      stroke: var(--forest);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.2s;
+    }
+    .timer-fg-ring.finished { stroke: var(--orange); }
+    .timer-display { position: absolute; text-align: center; }
+    .timer-digits {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+    }
+    .timer-sub { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .timer-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .timer-ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .timer-ctrl-btn.primary {
+      width: 52px;
+      height: 52px;
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.28);
+    }
+    .timer-ctrl-btn:active { transform: scale(0.93); }
+
+    /* What to Cook / AI Assistant Screen */
+    .fridge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .fridge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .fridge-item.selected {
+      background: var(--sage);
+      border-color: var(--forest);
+    }
+    .custom-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #BFC6C0;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .checked-box {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+    .fridge-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .selected-count-line {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .match-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .match-card:active { transform: scale(0.985); }
+    .match-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--sage);
+    }
+    .match-thumb svg { width: 100%; height: 100%; display: block; }
+    .match-info { flex: 1; min-width: 0; }
+    .match-title { font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 3px; }
+    .match-pct {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--forest);
+      background: var(--sage);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .match-pct.low { background: var(--orange-soft); color: var(--orange-dark); }
+    .match-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+    /* Offline AI Chat */
+    .chat-card {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .chat-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .offline-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--forest);
+    }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .prompt-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--sage-border);
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .prompt-chip:active { transform: scale(0.96); }
+    .chat-messages {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 2px;
+    }
+    .chat-bubble {
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .chat-bubble.bot {
+      align-self: flex-start;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .chat-mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-mini-btn.orange { background: var(--orange); }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 13px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--forest); background: #FFFFFF; }
+    .chat-send-btn {
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* Grocery List Screen */
+    .grocery-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .grocery-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .grocery-row.bought { background: var(--sage); border-color: var(--forest); }
+    .grocery-row-info { flex: 1; min-width: 0; }
+    .grocery-name { font-size: 14px; font-weight: 700; color: var(--text-main); }
+    .grocery-row.bought .grocery-name { text-decoration: line-through; color: var(--forest); }
+    .grocery-sub { font-size: 11.5px; color: var(--text-muted); }
+    .grocery-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .grocery-del {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grocery-del:hover { color: var(--orange); background: var(--orange-soft); }
+
+    .total-cost-bar {
+      background: var(--orange);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 15px rgba(194, 65, 12, 0.28);
+    }
+    .total-cost-label { font-size: 13.5px; font-weight: 800; }
+    .total-cost-sub { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+    .total-cost-amount {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .add-custom-row { display: flex; gap: 6px; margin-bottom: 14px; }
+    .add-custom-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 13px;
+      outline: none;
+    }
+    .add-custom-row input.price-in { width: 92px; flex: 0 0 92px; }
+
+    /* Nearest Markets Screen */
+    .loc-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .loc-top-row { display: flex; gap: 8px; align-items: center; }
+    .loc-select {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .loc-status {
+      font-size: 11.5px;
+      color: var(--forest);
+      font-weight: 700;
+      background: var(--sage);
+      border: 1px solid var(--sage-border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-container {
+      position: relative;
+      width: 100%;
+      height: 272px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      background: #EFECE3;
+    }
+    .map-container svg { width: 100%; height: 100%; display: block; }
+    .map-pin-group { cursor: pointer; transition: transform 0.2s ease; }
+    .map-route-path {
+      transition: all 0.35s ease;
+      animation: dashFlow 18s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 140; }
+      to { stroke-dashoffset: 0; }
+    }
+    .live-nav-banner {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 5px 16px rgba(20, 83, 45, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+    .live-nav-title { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+    .live-nav-sub { font-size: 11.5px; opacity: 0.92; }
+    .live-nav-stop {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .market-rec-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 12px;
+    }
+    .market-rec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .market-name { font-size: 16.5px; font-weight: 800; color: var(--text-main); }
+    .market-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .market-stock-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+    .market-mini-list { display: flex; flex-direction: column; gap: 8px; }
+    .market-mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .market-mini-row.active { background: var(--sage); border-color: var(--forest); }
+
+    /* Pantry Screen */
+    .pantry-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card.in-stock { background: var(--sage); border-color: var(--sage-border); }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--forest); line-height: 1.1; }
+    .stat-card.used .stat-num { color: var(--orange); }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .pantry-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .pantry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .pantry-row.in-stock-row { border-left: 4px solid var(--forest); }
+    .pantry-row.used-row { border-left: 4px solid var(--orange); background: #FCFBF9; }
+    .pantry-item-name { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+    .pantry-item-sub { font-size: 11.5px; color: var(--text-muted); }
+    .empty-state {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 420px;
+      height: var(--nav-height);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 40;
+    }
+    @media (min-width: 460px) {
+      .bottom-nav { position: absolute; left: 0; transform: none; max-width: 100%; }
+    }
+    .nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 12px;
+      transition: color 0.15s;
+    }
+    .nav-btn.active { color: var(--forest); }
+    .nav-btn.active .nav-icon-wrap { background: var(--sage); color: var(--forest); }
+    .nav-icon-wrap {
+      position: relative;
+      width: 38px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      right: 1px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--forest-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 380px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 460px) { .toast { position: absolute; } }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar with Kazan Brand Icon & Compact UZ | RU | EN Switcher -->
+    <header class="global-topbar">
+      <div class="brand-mini">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a7 7 0 0 1-14 0Z"/><path d="M2 11h20"/><path d="M12 7c0-2.5 2-4.5 4.5-4.5C16.5 5 14.5 7 12 7Z"/></svg>
+        </span>
+        <span>Barakah Prep</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main class="screen-viewport" id="viewport">
+
+      <!-- 1. DISCOVER SCREEN -->
+      <section class="screen active" id="screen-discover" aria-label="Discover Recipes">
+        <div class="top-bar">
+          <h1 id="t-discover-title">Discover</h1>
+          <span class="halal-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span id="t-halal-badge">100% Halal</span>
+          </span>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="discover-search" placeholder="Search Uzbek & fast-prep dishes..." autocomplete="off" />
+        </div>
+
+        <div class="filter-row" id="discover-filters">
+          <button class="filter-pill active" data-filter="All">All</button>
+          <button class="filter-pill" data-filter="Uzbek Classics">Uzbek Classics</button>
+          <button class="filter-pill" data-filter="15-Min">Fast 15-Min</button>
+          <button class="filter-pill" data-filter="Breakfast">Breakfast</button>
+          <button class="filter-pill" data-filter="Soups">Soups</button>
+        </div>
+
+        <div class="recipe-list" id="discover-list"></div>
+      </section>
+
+      <!-- 1B. RECIPE DETAIL SCREEN -->
+      <section class="screen" id="screen-detail" aria-label="Recipe Detail">
+        <div class="top-bar-center">
+          <button class="icon-btn" id="detail-back-btn" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 id="t-detail-header">Recipe Detail</h2>
+          <button class="icon-btn" id="detail-fav-btn" aria-label="Toggle favorite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+        </div>
+        <div id="detail-content"></div>
+      </section>
+
+      <!-- 1C. STEP-BY-STEP COOKING MODE -->
+      <section class="screen" id="screen-cook" aria-label="Step-by-Step Cooking">
+        <div class="top-bar-center">
+          <button class="icon-btn" id="cook-back-btn" aria-label="Back to recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 id="cook-step-header">Step 1 of 4</h2>
+          <button class="icon-btn" id="cook-close-btn" aria-label="Exit cooking mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="cook-progress-track" id="cook-progress"></div>
+        <div id="cook-content"></div>
+      </section>
+
+      <!-- 2. WHAT TO COOK / AI ASSISTANT SCREEN -->
+      <section class="screen" id="screen-cook-suggest" aria-label="AI Assistant & What to Cook">
+        <div class="top-bar">
+          <h1 id="t-wtc-title">AI Assistant</h1>
+          <span class="halal-badge" id="t-synced-badge">Synced w/ Pantry</span>
+        </div>
+
+        <div class="section-label">
+          <span id="t-fridge-heading">What's in your fridge?</span>
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;" id="t-tap-toggle">Tap to toggle</span>
+        </div>
+
+        <div class="fridge-grid" id="fridge-grid"></div>
+        <div class="selected-count-line" id="fridge-count">0 Ingredients Selected</div>
+
+        <button class="btn btn-orange" id="suggest-meal-btn" style="margin-bottom:16px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span id="suggest-btn-label">Suggest a Meal</span>
+        </button>
+
+        <div id="match-results-section">
+          <div class="section-label">
+            <span id="t-matching-heading">AI Meal Matches</span>
+            <span style="font-size:12px;color:var(--forest);font-weight:700;" id="match-summary-label"></span>
+          </div>
+          <div id="match-results-list"></div>
+        </div>
+
+        <!-- Offline Meal Assistant Chat -->
+        <div class="chat-card" aria-label="Offline Meal Assistant Chat">
+          <div class="chat-header">
+            <div class="chat-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span id="t-chat-title">Offline Meal Assistant</span>
+            </div>
+            <span class="offline-pill" id="t-offline-pill">100% Offline</span>
+          </div>
+
+          <div class="quick-prompts" id="quick-prompts"></div>
+          <div class="chat-messages" id="chat-messages"></div>
+
+          <form class="chat-input-row" id="chat-form">
+            <input type="text" id="chat-input" placeholder='Ask "What can I cook?"' autocomplete="off" />
+            <button type="submit" class="chat-send-btn" id="t-chat-send">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. GROCERY LIST SCREEN -->
+      <section class="screen" id="screen-list" aria-label="Grocery List">
+        <div class="top-bar">
+          <h1 id="t-list-title">Grocery List</h1>
+          <button class="btn btn-sage btn-sm" id="clear-bought-btn">Clear Bought</button>
+        </div>
+
+        <form class="add-custom-row" id="add-custom-form">
+          <input type="text" id="custom-item-name" placeholder="Add grocery item..." autocomplete="off" />
+          <input type="number" id="custom-item-price" class="price-in" placeholder="15000" step="1000" min="0" />
+          <button type="submit" class="btn btn-primary btn-sm" id="t-add-btn">Add</button>
+        </form>
+
+        <div class="section-label">
+          <span id="t-needed-heading">Needed Ingredients</span>
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;" id="t-tap-bought-hint">Tap = Bought &rarr; Pantry</span>
+        </div>
+
+        <div class="grocery-items" id="grocery-items"></div>
+
+        <div class="total-cost-bar" id="total-cost-bar">
+          <div>
+            <div class="total-cost-label" id="t-total-cost-label">Total Estimated Cost:</div>
+            <div class="total-cost-sub" id="total-cost-sub">0 items on list</div>
+          </div>
+          <div class="total-cost-amount" id="total-cost-amount">0 UZS</div>
+        </div>
+
+        <button class="btn btn-primary" id="find-market-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="t-find-market-btn">Find Nearest Market on GPS</span>
+        </button>
+      </section>
+
+      <!-- 4. NEAREST MARKETS (GPS) SCREEN -->
+      <section class="screen" id="screen-markets" aria-label="Nearest Markets">
+        <div class="top-bar">
+          <h1 id="t-markets-title">Nearest Markets</h1>
+          <span class="halal-badge" id="t-tashkent-badge">Tashkent GPS</span>
+        </div>
+
+        <div class="loc-controls">
+          <div class="loc-top-row">
+            <button class="btn btn-primary btn-sm" id="locate-gps-btn" style="padding:9px 12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              <span id="t-locate-btn">Locate Me (GPS)</span>
+            </button>
+            <select class="loc-select" id="area-select" aria-label="Tashkent area fallback"></select>
+          </div>
+          <div class="loc-status" id="loc-status"></div>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="market-search" placeholder="Search Chorsu, Korzinka, Havas, Makro..." autocomplete="off" />
+        </div>
+
+        <div id="live-nav-wrap"></div>
+        <div class="map-container" id="market-map"></div>
+        <div id="market-rec-card-wrap"></div>
+        <div class="section-label" style="margin-top:4px;"><span id="t-all-stores-heading">Tashkent Stores (Nearest First)</span></div>
+        <div class="market-mini-list" id="market-mini-list"></div>
+      </section>
+
+      <!-- 5. PANTRY (MEMORY) SCREEN -->
+      <section class="screen" id="screen-pantry" aria-label="Pantry Memory">
+        <div class="top-bar">
+          <h1 id="t-pantry-title">Pantry</h1>
+          <span class="halal-badge" id="t-saved-offline-badge">Saved Offline</span>
+        </div>
+
+        <div class="pantry-stats">
+          <div class="stat-card in-stock">
+            <div class="stat-num" id="pantry-instock-count">0</div>
+            <div class="stat-label" id="t-stat-instock">Bought (In Stock)</div>
+          </div>
+          <div class="stat-card used">
+            <div class="stat-num" id="pantry-used-count">0</div>
+            <div class="stat-label" id="t-stat-used">Already Used</div>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span id="t-pantry-instock-heading">Bought (In Stock)</span>
+          <span style="font-size:11.5px;color:var(--forest);font-weight:700;" id="t-pantry-sync-note">Synced w/ AI Assistant</span>
+        </div>
+        <div class="pantry-list" id="pantry-instock-list"></div>
+
+        <div class="section-label">
+          <span id="t-pantry-used-heading">Already Used</span>
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;" id="t-pantry-restock-note">Tap to restock</span>
+        </div>
+        <div class="pantry-list" id="pantry-used-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="discover">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span id="nav-discover">Discover</span>
+      </button>
+
+      <button class="nav-btn" data-tab="cook-suggest">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        </span>
+        <span id="nav-wtc">AI Assistant</span>
+      </button>
+
+      <button class="nav-btn" data-tab="list">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span class="nav-badge" id="badge-list" style="display:none;">0</span>
+        </span>
+        <span id="nav-list">List</span>
+      </button>
+
+      <button class="nav-btn" data-tab="markets">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span id="nav-markets">GPS Map</span>
+      </button>
+
+      <button class="nav-btn" data-tab="pantry">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 8Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span class="nav-badge" id="badge-pantry" style="display:none;">0</span>
+        </span>
+        <span id="nav-pantry">Pantry</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. I18N DICTIONARY (UZ / RU / EN)
+       ============================================================ */
+    const STORAGE_KEY = 'barakah_halal_uzbek_v3';
+
+    const I18N = {
+      en: {
+        currency: 'UZS',
+        discoverTitle: 'Discover',
+        halalBadge: '100% Halal',
+        searchRecipes: 'Search Uzbek & fast-prep dishes...',
+        filters: { All: 'All', 'Uzbek Classics': 'Uzbek Classics', '15-Min': 'Fast 15-Min', Breakfast: 'Breakfast', Soups: 'Soups' },
+        categoryLabel: { 'Uzbek Classics': 'Uzbek Classic', '15-Min': 'Fast 15-Min', Breakfast: 'Breakfast', Soups: 'Uzbek Soup' },
+        estCost: 'est.',
+        min: 'min',
+        inPantryShort: 'in Pantry',
+        matchWord: 'match',
+        matchTitle: 'Match',
+        noRecipes: 'No halal dishes match your search. Try another filter.',
+        detailHeader: 'Recipe Detail',
+        ingredientsLabel: 'Ingredients',
+        greenInPantry: 'Green = In Pantry',
+        stepsOverview: 'Beginner Step Overview',
+        addIngredientsBtn: 'Add Ingredients to List',
+        startCookingBtn: 'Start Cooking',
+        stepsWord: 'Steps',
+        stepOf: (a, b) => `Step ${a} of ${b}`,
+        timerLabel: 'Step Timer',
+        tapPlay: 'Tap Play',
+        running: 'Running',
+        paused: 'Paused',
+        done: 'Time Up!',
+        nextStepPrefix: 'Next Step:',
+        finishCooking: 'Finish Cooking ✓',
+        wtcTitle: 'AI Assistant',
+        syncedBadge: 'Synced w/ Pantry',
+        fridgeHeading: "What's in your fridge?",
+        tapToggle: 'Tap to toggle',
+        selectedCount: (n) => `${n} Ingredient${n === 1 ? '' : 's'} Selected (In Pantry)`,
+        suggestBtn: (n) => `Ask AI for Matches (${n} dishes)`,
+        matchingHeading: 'AI Meal Matches',
+        strongMatches: (n) => `${n} strong match${n === 1 ? '' : 'es'}`,
+        readyToCook: 'Ready to cook!',
+        needPrefix: 'Need:',
+        chatTitle: 'Offline Meal Assistant',
+        offlinePill: '100% Offline',
+        chatPlaceholder: 'Ask "What can I cook?" or "Palov?"',
+        chatSend: 'Send',
+        chatWelcome: 'Salaam! I track your Pantry offline in UZS. Ask "What can I cook?", "What should I buy?", or ask about Palov, Lagman, Somsa, or Mastava!',
+        quickPrompts: ['What can I cook?', 'What should I buy?', '15-min dish', 'Uzbek soup'],
+        listTitle: 'Grocery List',
+        clearBought: 'Clear Bought',
+        customItemPh: 'Add grocery item...',
+        customPricePh: '15000 UZS',
+        addBtn: 'Add',
+        neededHeading: 'Needed Ingredients',
+        tapBoughtHint: 'Tap = Bought → Pantry',
+        listEmpty: 'Your Grocery List is empty. Open any dish in Discover and tap <strong>Add Ingredients to List</strong>.',
+        boughtAddedPantry: 'Bought • Added to Pantry',
+        forRecipe: (r) => `For ${r}`,
+        neededLabel: 'Needed',
+        totalCostLabel: 'Total Estimated Cost:',
+        zeroItems: '0 items on list',
+        boughtSummary: (b, t, rem) => `${b}/${t} bought • ${rem} left`,
+        findMarketBtn: 'Find Nearest Market on GPS',
+        marketsTitle: 'Nearest Markets',
+        tashkentBadge: 'Tashkent GPS',
+        locateBtn: 'Locate Me (GPS)',
+        locatingBtn: 'Locating...',
+        searchMarketsPh: 'Search Chorsu, Korzinka, Havas, Makro...',
+        allStoresHeading: 'Tashkent Stores (Nearest First)',
+        kmAway: (d) => `${d} km away`,
+        minWalk: (m) => `${m} min walk`,
+        allInStock: (n) => `All list ingredients in stock${n > 0 ? ` (${n} needed)` : ''}`,
+        startNavBtn: 'Start Live Navigation',
+        navActiveBtn: 'Live Navigation Active ✓',
+        stopNavBtn: 'End Route',
+        navBannerTitle: (name) => `Navigating to ${name}`,
+        navBannerSub: (km, min, n) => `${km} km • ${min} min walk • ${n > 0 ? `${n} list items ready` : 'All halal stock ready'}`,
+        myLocation: 'My Location',
+        selectedLabel: 'Navigating',
+        viewLabel: 'Route',
+        gpsActive: (lat, lng) => `Live GPS active (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        areaActive: (name) => `Tashkent area: ${name}`,
+        gpsDenied: 'GPS blocked on this browser/file — using Tashkent area selector.',
+        pantryTitle: 'Pantry',
+        savedOffline: 'Saved Offline',
+        statInStock: 'Bought (In Stock)',
+        statUsed: 'Already Used',
+        pantrySyncNote: 'Synced w/ AI Assistant',
+        pantryRestockNote: 'Tap to restock',
+        pantryInStockEmpty: 'No ingredients in stock yet. Mark items Bought in your Grocery List or toggle them in AI Assistant.',
+        pantryUsedEmpty: 'No used ingredients recorded yet.',
+        inStockWord: 'In Stock',
+        alreadyUsedWord: 'Already Used',
+        markUsedBtn: 'Mark as Used',
+        readdListBtn: 'Re-add to List',
+        nav: { discover: 'Discover', wtc: 'AI Assistant', list: 'List', markets: 'GPS Map', pantry: 'Pantry' },
+        toasts: {
+          addedList: (n) => `Added ${n} ingredient${n > 1 ? 's' : ''} to Grocery List`,
+          alreadyList: 'All ingredients are already on your Grocery List',
+          addedMissing: (n) => `Added ${n} missing item${n > 1 ? 's' : ''} to List`,
+          missingAlready: 'Missing items already on List',
+          boughtPantry: (name) => `${name} marked Bought → added to Pantry`,
+          markedUsed: (name) => `${name} marked as Used`,
+          readded: (name) => `${name} re-added to Grocery List`,
+          timerDone: 'Step timer finished!',
+          enjoy: (t) => `Bismillah! Enjoy your ${t}`,
+          favAdd: 'Saved to Favorites',
+          favRem: 'Removed from Favorites',
+          updatedMatches: 'Updated Uzbek & fast-prep matches!',
+          clearedBought: 'Cleared bought items (kept in Pantry)',
+          navStarted: (n, w) => `Live navigation started to ${n} (${w} min walk)`,
+          navStopped: 'Live navigation ended',
+          addedCustom: (n) => `Added ${n} to Grocery List`,
+          gpsFound: 'Live GPS updated! Tashkent stores sorted nearest-first.'
+        },
+        chat: {
+          allHave: (t) => `You already have every ingredient for <strong>${t}</strong>! Start cooking right away.`,
+          toUnlock: (t, pct, list, cost) => `To make <strong>${t}</strong> (${pct}% match), buy: <strong>${list}</strong> (~${cost}).`,
+          fastPick: (t, pct, min, cost) => `Best 15-min pick: <strong>${t}</strong> — <strong>${pct}% Match</strong> (${min} min, ${cost}).`,
+          soupPick: (t, pct, min, cost) => `Warm Uzbek soup idea: <strong>${t}</strong> — <strong>${pct}% Match</strong> (${min} min, ${cost}).`,
+          dishInfo: (t, pct, min, cost, miss) => `<strong>${t}</strong> is a <strong>${pct}% Match</strong> (${min} min, ${cost}). ${miss.length ? `Missing: ${miss.join(', ')}.` : 'You have all ingredients!'}`,
+          emptyPantry: (t, cost) => `Your Pantry is empty. Select ingredients above or try <strong>${t}</strong> (${cost}).`,
+          topMatches: (n, t1, p1, m1, t2, p2, m2) => `Based on your <strong>${n} in-stock</strong> ingredients:<br>1. <strong>${t1}</strong> — <strong>${p1}% Match</strong> (${m1} min)<br>2. <strong>${t2}</strong> — <strong>${p2}% Match</strong> (${m2} min)`,
+          openRecipe: 'Open Recipe',
+          addMissingBtn: (n) => `+ Buy ${n} Missing`
+        }
+      },
+      uz: {
+        currency: "so'm",
+        discoverTitle: 'Retseptlar',
+        halalBadge: '100% Halol',
+        searchRecipes: "O'zbek va tez taomlarni qidiring...",
+        filters: { All: 'Barchasi', 'Uzbek Classics': "O'zbek taomlari", '15-Min': 'Tez 15 daq', Breakfast: 'Nonushta', Soups: "Sho'rvalar" },
+        categoryLabel: { 'Uzbek Classics': "O'zbek taomi", '15-Min': 'Tez 15 daq', Breakfast: 'Nonushta', Soups: "Suyuq taom" },
+        estCost: 'taxm.',
+        min: 'daq',
+        inPantryShort: 'zaxirada',
+        matchWord: 'mos',
+        matchTitle: 'Moslik',
+        noRecipes: "Qidiruv bo'yicha retsept topilmadi. Boshqa filtrni tanlang.",
+        detailHeader: 'Retsept tafsiloti',
+        ingredientsLabel: 'Masalliqlar',
+        greenInPantry: 'Yashil = Uyda bor',
+        stepsOverview: 'Boshlang‘ichlar uchun qadamlar',
+        addIngredientsBtn: "Masalliqlarni ro'yxatga qo'shish",
+        startCookingBtn: 'Pishirishni boshlash',
+        stepsWord: 'qadam',
+        stepOf: (a, b) => `${a}-qadam / ${b}`,
+        timerLabel: 'Taymer',
+        tapPlay: 'Boshlash',
+        running: 'Ketmoqda',
+        paused: "To'xtatildi",
+        done: 'Tayyor!',
+        nextStepPrefix: 'Keyingi qadam:',
+        finishCooking: 'Pishirishni tugatish ✓',
+        wtcTitle: 'AI Yordamchi',
+        syncedBadge: "Zaxira bilan bog'liq",
+        fridgeHeading: 'Muzlatkichda nimalar bor?',
+        tapToggle: 'Tanlash uchun bosing',
+        selectedCount: (n) => `${n} ta masalliq tanlandi (Zaxirada)`,
+        suggestBtn: (n) => `Mos taomlarni ko'rish (${n} ta)`,
+        matchingHeading: 'AI Tavsiya Qilgan Taomlar',
+        strongMatches: (n) => `${n} ta mos taom`,
+        readyToCook: 'Pishirishga tayyor!',
+        needPrefix: 'Kerak:',
+        chatTitle: 'Oflayn Oshpaz Yordamchi',
+        offlinePill: '100% Oflayn',
+        chatPlaceholder: '"Nima pishirsam bo\'ladi?" yoki "Osh?"',
+        chatSend: 'Yuborish',
+        chatWelcome: "Assalomu alaykum! Zaxirangizni so'mda oflayn kuzataman. \"Nima pishirsam bo'ladi?\", \"Nima sotib olishim kerak?\" yoki Palov, Lag'mon, Somsa, Mastava haqida so'rang!",
+        quickPrompts: ["Nima pishirsam bo'ladi?", 'Nima sotib olishim kerak?', '15 daqiqalik taom', "Suyuq ovqat"],
+        listTitle: "Xarid ro'yxati",
+        clearBought: 'Olinganlarni tozalash',
+        customItemPh: "Mahsulot qo'shish...",
+        customPricePh: "15000 so'm",
+        addBtn: "Qo'shish",
+        neededHeading: 'Kerakli masalliqlar',
+        tapBoughtHint: 'Bosish = Olindi → Zaxira',
+        listEmpty: "Xarid ro'yxati bo'sh. Retseptlar bo'limidan taom ochib <strong>Masalliqlarni ro'yxatga qo'shish</strong> tugmasini bosing.",
+        boughtAddedPantry: "Olindi • Zaxiraga qo'shildi",
+        forRecipe: (r) => `${r} uchun`,
+        neededLabel: 'Kerak',
+        totalCostLabel: 'Taxminiy jami narx:',
+        zeroItems: "Ro'yxatda 0 ta mahsulot",
+        boughtSummary: (b, t, rem) => `${b}/${t} olindi • ${rem} qoldi`,
+        findMarketBtn: "GPS orqali yaqin do'konni topish",
+        marketsTitle: "Yaqin do'konlar",
+        tashkentBadge: 'Toshkent GPS',
+        locateBtn: 'Joylashuvim (GPS)',
+        locatingBtn: 'Aniqlanmoqda...',
+        searchMarketsPh: 'Chorsu, Korzinka, Havas, Makro qidiring...',
+        allStoresHeading: "Toshkent do'konlari (eng yaqinidan)",
+        kmAway: (d) => `${d} km uzoqlikda`,
+        minWalk: (m) => `${m} daq piyoda`,
+        allInStock: (n) => `Ro'yxatdagi barcha masalliqlar bor${n > 0 ? ` (${n} ta kerak)` : ''}`,
+        startNavBtn: 'Jonli navigatsiyani boshlash',
+        navActiveBtn: 'Navigatsiya faol ✓',
+        stopNavBtn: "To'xtatish",
+        navBannerTitle: (name) => `${name} tomon yo'nalish`,
+        navBannerSub: (km, min, n) => `${km} km • ${min} daq piyoda • ${n > 0 ? `${n} ta mahsulot bor` : 'Barcha halol mahsulotlar bor'}`,
+        myLocation: 'Mening joyim',
+        selectedLabel: "Yo'nalish",
+        viewLabel: "Yo'l",
+        gpsActive: (lat, lng) => `Jonli GPS faol (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        areaActive: (name) => `Toshkent hududi: ${name}`,
+        gpsDenied: "GPS bloklangan — Toshkent hududini ro'yxatdan tanlang.",
+        pantryTitle: 'Zaxira',
+        savedOffline: 'Oflayn saqlangan',
+        statInStock: 'Olingan (Uyda bor)',
+        statUsed: 'Ishlatilgan',
+        pantrySyncNote: "AI Yordamchi bilan bog'liq",
+        pantryRestockNote: "Qayta qo'shish",
+        pantryInStockEmpty: "Hozircha zaxirada mahsulot yo'q. Xarid ro'yxatida belgilang yoki AI Yordamchida tanlang.",
+        pantryUsedEmpty: "Hali ishlatilgan mahsulotlar yo'q.",
+        inStockWord: 'Uyda bor',
+        alreadyUsedWord: 'Ishlatilgan',
+        markUsedBtn: 'Ishlatildi',
+        readdListBtn: "Ro'yxatga qo'shish",
+        nav: { discover: 'Retseptlar', wtc: 'AI Yordamchi', list: "Ro'yxat", markets: 'GPS Xarita', pantry: 'Zaxira' },
+        toasts: {
+          addedList: (n) => `${n} ta masalliq xarid ro'yxatiga qo'shildi`,
+          alreadyList: "Barcha masalliqlar allaqachon ro'yxatda bor",
+          addedMissing: (n) => `${n} ta yetishmayotgan masalliq qo'shildi`,
+          missingAlready: "Yetishmayotgan masalliqlar allaqachon ro'yxatda",
+          boughtPantry: (name) => `${name} olindi → Zaxiraga qo'shildi`,
+          markedUsed: (name) => `${name} ishlatilgan deb belgilandi`,
+          readded: (name) => `${name} xarid ro'yxatiga qayta qo'shildi`,
+          timerDone: 'Qadam taymeri tugadi!',
+          enjoy: (t) => `Yoqimli ishtaha! ${t} tayyor`,
+          favAdd: 'Sevimlilarga saqlandi',
+          favRem: "Sevimlilardan o'chirildi",
+          updatedMatches: "O'zbek va tez taomlar tavsiyasi yangilandi!",
+          clearedBought: 'Olinganlar tozalandi (Zaxirada saqlandi)',
+          navStarted: (n, w) => `${n} tomon jonli navigatsiya boshlandi (${w} daq)`,
+          navStopped: "Navigatsiya to'xtatildi",
+          addedCustom: (n) => `${n} xarid ro'yxatiga qo'shildi`,
+          gpsFound: "GPS aniqlandi! Do'konlar yaqinlik bo'yicha saralandi."
+        },
+        chat: {
+          allHave: (t) => `Sizda <strong>${t}</strong> uchun barcha masalliqlar bor! Hozirroq pishirishingiz mumkin.`,
+          toUnlock: (t, pct, list, cost) => `<strong>${t}</strong> (${pct}% mos) uchun sotib oling: <strong>${list}</strong> (~${cost}).`,
+          fastPick: (t, pct, min, cost) => `15 daqiqalik eng yaxshi taom: <strong>${t}</strong> — <strong>${pct}% mos</strong> (${min} daq, ${cost}).`,
+          soupPick: (t, pct, min, cost) => `Issiq o'zbek sho'rvasi: <strong>${t}</strong> — <strong>${pct}% mos</strong> (${min} daq, ${cost}).`,
+          dishInfo: (t, pct, min, cost, miss) => `<strong>${t}</strong> — <strong>${pct}% mos</strong> (${min} daq, ${cost}). ${miss.length ? `Yetishmayapti: ${miss.join(', ')}.` : 'Barcha masalliqlar uyda bor!'}`,
+          emptyPantry: (t, cost) => `Zaxira bo'sh. Yuqoridan masalliq tanlang yoki <strong>${t}</strong> (${cost}) retseptini ko'ring.`,
+          topMatches: (n, t1, p1, m1, t2, p2, m2) => `Uydagi <strong>${n} ta</strong> masalliq bo'yicha eng mos taomlar:<br>1. <strong>${t1}</strong> — <strong>${p1}% mos</strong> (${m1} daq)<br>2. <strong>${t2}</strong> — <strong>${p2}% mos</strong> (${m2} daq)`,
+          openRecipe: "Retseptni ko'rish",
+          addMissingBtn: (n) => `+ ${n} ta kamini qo'shish`
+        }
+      },
+      ru: {
+        currency: 'сум',
+        discoverTitle: 'Рецепты',
+        halalBadge: '100% Халяль',
+        searchRecipes: 'Поиск узбекских и быстрых блюд...',
+        filters: { All: 'Все', 'Uzbek Classics': 'Узбекские', '15-Min': '15 мин', Breakfast: 'Завтрак', Soups: 'Супы' },
+        categoryLabel: { 'Uzbek Classics': 'Узбекская классика', '15-Min': 'За 15 мин', Breakfast: 'Завтрак', Soups: 'Узбекский суп' },
+        estCost: 'примерно',
+        min: 'мин',
+        inPantryShort: 'в кладовой',
+        matchWord: 'совп.',
+        matchTitle: 'Совпадение',
+        noRecipes: 'Блюда не найдены. Попробуйте другой фильтр.',
+        detailHeader: 'О рецепте',
+        ingredientsLabel: 'Ингредиенты',
+        greenInPantry: 'Зелёный = Есть дома',
+        stepsOverview: 'Простые шаги для новичков',
+        addIngredientsBtn: 'Добавить продукты в список',
+        startCookingBtn: 'Начать готовку',
+        stepsWord: 'шаг.',
+        stepOf: (a, b) => `Шаг ${a} из ${b}`,
+        timerLabel: 'Таймер шага',
+        tapPlay: 'Старт',
+        running: 'Идёт',
+        paused: 'Пауза',
+        done: 'Готово!',
+        nextStepPrefix: 'Далее:',
+        finishCooking: 'Завершить готовку ✓',
+        wtcTitle: 'AI Помощник',
+        syncedBadge: 'Синхр. с кладовой',
+        fridgeHeading: 'Что есть в холодильнике?',
+        tapToggle: 'Нажмите для выбора',
+        selectedCount: (n) => `Выбрано продуктов: ${n} (в кладовой)`,
+        suggestBtn: (n) => `Подобрать блюда (${n} совп.)`,
+        matchingHeading: 'Подборка от AI',
+        strongMatches: (n) => `Найдено: ${n}`,
+        readyToCook: 'Можно готовить!',
+        needPrefix: 'Нужно:',
+        chatTitle: 'Офлайн-помощник шефа',
+        offlinePill: '100% Офлайн',
+        chatPlaceholder: 'Спросите "Что приготовить?" или "Плов?"',
+        chatSend: 'Отпр.',
+        chatWelcome: 'Ассаляму алейкум! Я отслеживаю вашу кладовую офлайн в сумах. Спросите «Что приготовить?», «Что купить?» или про Плов, Лагман, Самсу и Маставу!',
+        quickPrompts: ['Что приготовить?', 'Что купить?', 'За 15 минут', 'Узбекский суп'],
+        listTitle: 'Список покупок',
+        clearBought: 'Убрать купленное',
+        customItemPh: 'Добавить продукт...',
+        customPricePh: '15000 сум',
+        addBtn: 'Добавить',
+        neededHeading: 'Нужные продукты',
+        tapBoughtHint: 'Нажать = Куплено → Кладовая',
+        listEmpty: 'Список покупок пуст. Откройте любой рецепт и нажмите <strong>Добавить продукты в список</strong>.',
+        boughtAddedPantry: 'Куплено • Добавлено в кладовую',
+        forRecipe: (r) => `Для: ${r}`,
+        neededLabel: 'Нужно',
+        totalCostLabel: 'Итого ориентировочно:',
+        zeroItems: 'В списке 0 продуктов',
+        boughtSummary: (b, t, rem) => `Куплено ${b}/${t} • осталось ${rem}`,
+        findMarketBtn: 'Найти ближайший маркет по GPS',
+        marketsTitle: 'Ближайшие маркеты',
+        tashkentBadge: 'Ташкент GPS',
+        locateBtn: 'Найти меня (GPS)',
+        locatingBtn: 'Поиск GPS...',
+        searchMarketsPh: 'Поиск Чорсу, Korzinka, Havas, Makro...',
+        allStoresHeading: 'Магазины Ташкента (по близости)',
+        kmAway: (d) => `${d} км от вас`,
+        minWalk: (m) => `${m} мин пешком`,
+        allInStock: (n) => `Все продукты из списка в наличии${n > 0 ? ` (нужно ${n})` : ''}`,
+        startNavBtn: 'Начать живую навигацию',
+        navActiveBtn: 'Навигация активна ✓',
+        stopNavBtn: 'Завершить',
+        navBannerTitle: (name) => `Маршрут: ${name}`,
+        navBannerSub: (km, min, n) => `${km} км • ${min} мин пешком • ${n > 0 ? `в наличии ${n} поз.` : 'все продукты в наличии'}`,
+        myLocation: 'Вы здесь',
+        selectedLabel: 'Маршрут',
+        viewLabel: 'Путь',
+        gpsActive: (lat, lng) => `GPS активен (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+        areaActive: (name) => `Район Ташкента: ${name}`,
+        gpsDenied: 'GPS недоступен — выберите район Ташкента ниже.',
+        pantryTitle: 'Кладовая',
+        savedOffline: 'Сохранено офлайн',
+        statInStock: 'Куплено (В наличии)',
+        statUsed: 'Уже использовано',
+        pantrySyncNote: 'Синхр. с AI Помощником',
+        pantryRestockNote: 'Нажмите для пополнения',
+        pantryInStockEmpty: 'В кладовой пока пусто. Отметьте покупки в списке или выберите продукты в AI Помощнике.',
+        pantryUsedEmpty: 'Использованных продуктов пока нет.',
+        inStockWord: 'В наличии',
+        alreadyUsedWord: 'Использовано',
+        markUsedBtn: 'Использовано',
+        readdListBtn: 'Вернуть в список',
+        nav: { discover: 'Рецепты', wtc: 'AI Помощник', list: 'Список', markets: 'GPS Карта', pantry: 'Кладовая' },
+        toasts: {
+          addedList: (n) => `Добавлено продуктов в список: ${n}`,
+          alreadyList: 'Все ингредиенты уже в списке покупок',
+          addedMissing: (n) => `Недостающие продукты добавлены (${n})`,
+          missingAlready: 'Недостающие продукты уже в списке',
+          boughtPantry: (name) => `${name}: куплено → добавлено в кладовую`,
+          markedUsed: (name) => `${name} отмечено как использованное`,
+          readded: (name) => `${name} снова добавлено в список`,
+          timerDone: 'Таймер шага завершён!',
+          enjoy: (t) => `Приятного аппетита! ${t} готово`,
+          favAdd: 'Добавлено в избранное',
+          favRem: 'Удалено из избранного',
+          updatedMatches: 'Подборка узбекских и быстрых блюд обновлена!',
+          clearedBought: 'Купленное убрано (сохранено в кладовой)',
+          navStarted: (n, w) => `Навигация к ${n} запущена (${w} мин пешком)`,
+          navStopped: 'Навигация завершена',
+          addedCustom: (n) => `${n} добавлено в список покупок`,
+          gpsFound: 'GPS обновлён! Магазины Ташкента отсортированы по близости.'
+        },
+        chat: {
+          allHave: (t) => `У вас уже есть все продукты для <strong>${t}</strong>! Можно начинать готовить.`,
+          toUnlock: (t, pct, list, cost) => `Чтобы приготовить <strong>${t}</strong> (${pct}% совп.), купите: <strong>${list}</strong> (~${cost}).`,
+          fastPick: (t, pct, min, cost) => `Лучшее блюдо за 15 мин: <strong>${t}</strong> — <strong>${pct}% совп.</strong> (${min} мин, ${cost}).`,
+          soupPick: (t, pct, min, cost) => `Ароматный узбекский суп: <strong>${t}</strong> — <strong>${pct}% совп.</strong> (${min} мин, ${cost}).`,
+          dishInfo: (t, pct, min, cost, miss) => `<strong>${t}</strong> — <strong>${pct}% совп.</strong> (${min} мин, ${cost}). ${miss.length ? `Не хватает: ${miss.join(', ')}.` : 'Все продукты уже дома!'}`,
+          emptyPantry: (t, cost) => `Кладовая пуста. Отметьте продукты выше или откройте <strong>${t}</strong> (${cost}).`,
+          topMatches: (n, t1, p1, m1, t2, p2, m2) => `По вашим <strong>${n}</strong> продуктам в наличии:<br>1. <strong>${t1}</strong> — <strong>${p1}% совп.</strong> (${m1} мин)<br>2. <strong>${t2}</strong> — <strong>${p2}% совп.</strong> (${m2} мин)`,
+          openRecipe: 'Открыть рецепт',
+          addMissingBtn: (n) => `+ Купить ${n} недостающих`
+        }
+      }
+    };
+
+    /* ============================================================
+       2. UZBEKISTAN INGREDIENTS (UZS) & AUTHENTIC HALAL RECIPES
+       ============================================================ */
+    const INGREDIENTS = {
+      lamb:          { id: 'lamb',          price: 45000, fridge: true,  name: { en: 'Halal Lamb (500g)',      uz: "Halol qo'y go'shti",     ru: 'Халяль баранина (500г)' } },
+      beef_strips:   { id: 'beef_strips',   price: 20000, fridge: true,  name: { en: 'Halal Beef Strips',      uz: "Halol mol go'shti",      ru: 'Халяль говядина' } },
+      beef_mince:    { id: 'beef_mince',    price: 12000, fridge: true,  name: { en: 'Halal Ground Beef',      uz: 'Halol mol qiymasi',      ru: 'Халяль говяжий фарш' } },
+      rice:          { id: 'rice',          price: 8000,  fridge: true,  name: { en: 'Lazer Rice',             uz: 'Lazer guruch',           ru: 'Рис Лазер' } },
+      carrots:       { id: 'carrots',       price: 5000,  fridge: true,  name: { en: 'Yellow Carrots',         uz: 'Sariq sabzi',            ru: 'Жёлтая морковь' } },
+      onions:        { id: 'onions',        price: 4000,  fridge: true,  name: { en: 'Onions',                 uz: 'Piyoz',                  ru: 'Лук репчатый' } },
+      garlic:        { id: 'garlic',        price: 3000,  fridge: true,  name: { en: 'Fresh Garlic',           uz: 'Sarimsoq',               ru: 'Чеснок' } },
+      potatoes:      { id: 'potatoes',      price: 10000, fridge: true,  name: { en: 'Potatoes',               uz: 'Kartoshka',              ru: 'Картофель' } },
+      tomatoes:      { id: 'tomatoes',      price: 4000,  fridge: true,  name: { en: 'Fresh Tomatoes',         uz: 'Pomidor',                ru: 'Помидоры' } },
+      qatiq:         { id: 'qatiq',         price: 8000,  fridge: true,  name: { en: 'Qatiq / Yogurt',         uz: 'Qatiq',                  ru: 'Катык / Йогурт' } },
+      eggs:          { id: 'eggs',          price: 15000, fridge: true,  name: { en: 'Free-Range Eggs',        uz: 'Tuxum',                  ru: 'Яйца' } },
+      noodles:       { id: 'noodles',       price: 7000,  fridge: true,  name: { en: 'Lagman Noodles',         uz: "Lag'mon xamiri",         ru: 'Лапша для лагмана' } },
+      zira_chickpeas:{ id: 'zira_chickpeas',price: 10000, fridge: false, name: { en: 'Chickpeas & Zira',       uz: "No'xat va zira",         ru: 'Нут и зира' } },
+      bell_pepper:   { id: 'bell_pepper',   price: 4000,  fridge: false, name: { en: 'Bell Peppers',           uz: 'Bulg‘or qalampiri',      ru: 'Болгарский перец' } },
+      puff_dough:    { id: 'puff_dough',    price: 6000,  fridge: false, name: { en: 'Somsa Pastry Dough',     uz: 'Somsa xamiri',           ru: 'Слоёное тесто для самсы' } },
+      herbs:         { id: 'herbs',         price: 6000,  fridge: false, name: { en: 'Fresh Herbs & Spices',   uz: "Ko'kat va ziravorlar",   ru: 'Зелень и специи' } },
+      non:           { id: 'non',           price: 5000,  fridge: false, name: { en: 'Warm Tandoor Non',       uz: 'Issiq tandir non',       ru: 'Тёплая лепёшка' } },
+      oats:          { id: 'oats',          price: 10000, fridge: false, name: { en: 'Rolled Oats',            uz: 'Suli yormasi',           ru: 'Овсяные хлопья' } },
+      dates:         { id: 'dates',         price: 12000, fridge: false, name: { en: 'Medjool Dates',          uz: 'Xurmo',                  ru: 'Финики' } }
+    };
+
+    const RECIPES = [
+      {
+        id: 'tashkent-palov',
+        categories: ['Uzbek Classics'],
+        primaryCategory: 'Uzbek Classics',
+        prepMin: 45,
+        rating: 4.9,
+        reviews: '2.1k',
+        art: 'palov',
+        photo: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['lamb', 'rice', 'carrots', 'onions', 'garlic', 'zira_chickpeas'],
+        title: { en: 'Tashkent Lamb Palov (Osh)', uz: "Toshkentcha Qo'y Go'shtli Palov (Osh)", ru: 'Ташкентский плов с бараниной (Ош)' },
+        desc: {
+          en: 'Authentic Uzbek celebratory rice dish slow-cooked in a kazan with tender halal lamb, sweet yellow carrots, chickpeas, zira, and whole garlic.',
+          uz: "Qozonda yumshoq halol qo'y go'shti, shirin sariq sabzi, no'xat, zira va butun sarimsoq bilan dimlab pishirilgan haqiqiy Toshkent oshi.",
+          ru: 'Настоящий ташкентский плов в казане с нежной халяль бараниной, сладкой жёлтой морковью, нутом, зирой и целым чесноком.'
+        },
+        steps: [
+          {
+            seconds: 300,
+            photo: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Prep & Rinse Lazer Rice', uz: 'Guruch va sabzini tayyorlash', ru: 'Подготовка риса и моркови' },
+            text: { en: 'Rinse Lazer rice 3–4 times in warm water until the water runs clear, then soak it. Slice yellow carrots into thick matchsticks and cut onions into half-rings.', uz: "Lazer guruchni iliq suvda 3–4 marta tiniq bo'lguncha yuving va ivitib qo'ying. Sariq sabzini somoncha, piyozni yarim halqa qilib to'g'rang.", ru: 'Промойте рис Лазер 3–4 раза в тёплой воде до прозрачности и замочите. Нарежьте жёлтую морковь брусочками, а лук полукольцами.' },
+            tip: { en: 'Beginner tip: Cut carrots evenly so they stay sweet and intact.', uz: "Maslahat: Sabzini bir tekis to'g'rang — ezilib ketmaydi.", ru: 'Совет: нарезайте морковь одинаковыми брусочками, чтобы она не разварилась.' }
+          },
+          {
+            seconds: 720,
+            photo: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Sear Meat & Vegetables', uz: "Go'sht va sabzini qovurish", ru: 'Обжарка мяса и овощей' },
+            text: { en: 'Heat oil in the kazan on high heat. Sear seasoned halal lamb chunks until deeply browned, stir in sliced onions until golden, then add yellow carrots and sauté until soft.', uz: "Qozonda yog'ni qizdirib, qo'y go'shtini qizarguncha qovuring. Piyozni tillarang qilib, so'ng sariq sabzini qo'shib yumshaguncha aralashtiring.", ru: 'Разогрейте масло в казане на сильном огне. Обжарьте баранину до румяной корочки, добавьте лук до золотистости, затем жёлтую морковь до мягкости.' },
+            tip: { en: 'Beginner tip: Keep heat high when searing lamb so juices stay sealed inside.', uz: "Maslahat: Go'sht suvi chiqib ketmasligi uchun olovni baland tuting.", ru: 'Совет: держите сильный огонь при обжарке мяса, чтобы оно осталось сочным.' }
+          },
+          {
+            seconds: 900,
+            photo: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Simmer Zirvak & Add Rice', uz: 'Zirvak qaynatish va guruch solish', ru: 'Зирвак и закладка риса' },
+            text: { en: 'Pour hot water just over the carrots, add chickpeas, zira (cumin), salt, and whole garlic heads. Simmer 15 min, then spread soaked Lazer rice evenly on top without stirring.', uz: "Sabzi ustini ko'madigan qilib qaynoq suv, no'xat, zira, tuz va butun sarimsoq soling. 15 daqiqa qaynatib, ustiga guruchni aralashtirmasdan tekis yoying.", ru: 'Залейте кипятком до уровня моркови, добавьте нут, зиру, соль и целые головки чеснока. Варите 15 мин, затем ровно выложите рис сверху, не перемешивая.' },
+            tip: { en: 'Beginner tip: Water should sit ~1 cm above the rice.', uz: "Maslahat: Suv guruch ustidan taxminan 1 sm baland bo'lsin.", ru: 'Совет: вода должна покрывать рис примерно на 1 см.' }
+          },
+          {
+            seconds: 600,
+            photo: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Steam & Serve Osh', uz: 'Damlash va dasturxonga tortish', ru: 'Томление и подача плова' },
+            text: { en: 'Once water absorbs into the rice, gather rice gently into a mound, cover tightly with a lid on very low heat for 10 min, then fluff and serve on a lagan.', uz: "Suvi tortilgach, guruchni o'rtaga to'plab qopqog'ini mahkam yoping va eng past olovda 10 daqiqa damlang. Laganga suzib torting!", ru: 'Когда вода впитается, соберите рис горкой, плотно накройте крышкой на минимальном огне на 10 мин, затем перемешайте и подавайте на лягане.' },
+            tip: { en: 'Beginner tip: Let it rest 3 minutes before opening the lid for fluffy grains.', uz: "Maslahat: Qopqoqni ochishdan oldin 3 daqiqa tindiring.", ru: 'Совет: дайте плову постоять 3 минуты под крышкой перед подачей.' }
+          }
+        ]
+      },
+      {
+        id: 'quick-lagman',
+        categories: ['Uzbek Classics', '15-Min'],
+        primaryCategory: '15-Min',
+        prepMin: 15,
+        rating: 4.8,
+        reviews: '1.4k',
+        art: 'lagman',
+        photo: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['beef_strips', 'noodles', 'bell_pepper', 'tomatoes', 'garlic'],
+        title: { en: '15-Min Quick Lagman', uz: "15 daqiqalik Tez Lag'mon", ru: 'Быстрый лагман за 15 мин' },
+        desc: {
+          en: 'Savory stir-fried halal beef, crisp bell peppers, juicy tomatoes, and aromatic garlic tossed over tender lagman noodles.',
+          uz: "Tez qovurilgan halol mol go'shti, bulg'or qalampiri, pomidor va sarimsoqli qaylali mazali lag'mon.",
+          ru: 'Сочная обжаренная халяль говядина, хрустящий перец, спелые томаты и чеснок с нежной лапшой лагман.'
+        },
+        steps: [
+          {
+            seconds: 180,
+            photo: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Boil Lagman Noodles', uz: "Lag'mon xamirini qaynatish", ru: 'Отварить лапшу лагман' },
+            text: { en: 'Drop lagman noodles into boiling salted water for 3–4 minutes until bouncy. Drain and toss with a teaspoon of oil so they never stick.', uz: "Lag'mon xamirini qaynab turgan tuzli suvda 3–4 daqiqa pishiring. Suzib olib, yopishmasligi uchun 1 choy qoshiq yog' aralashtiring.", ru: 'Отварите лапшу в подсоленной воде 3–4 минуты до упругости. Откиньте и сбрызните каплей масла, чтобы не слипалась.' },
+            tip: { en: 'Beginner tip: Save half a cup of noodle water for a glossy sauce.', uz: "Maslahat: Qayla uchun yarim piyola makaron suvidan olib qo'ying.", ru: 'Совет: оставьте полстакана воды от лапши для сочного соуса.' }
+          },
+          {
+            seconds: 300,
+            photo: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Sear Beef & Peppers', uz: "Go'sht va qalampirni qovurish", ru: 'Обжарка говядины и перца' },
+            text: { en: 'Stir-fry thin halal beef strips in a hot wok or skillet for 3 minutes until browned, then toss in sliced bell peppers and minced garlic for 2 minutes.', uz: "Qizigan tovada yupqa to'g'ralgan go'shtni 3 daqiqa tez qovuring, so'ng bulg'or qalampiri va sarimsoqni qo'shib 2 daqiqa aralashtiring.", ru: 'Быстро обжарьте полоски говядины на сильном огне 3 минуты, затем добавьте нарезанный перец и чеснок ещё на 2 минуты.' },
+            tip: { en: 'Beginner tip: Slice beef thinly across the grain so it cooks in minutes.', uz: "Maslahat: Go'shtni yupqa qilib to'g'rasangiz juda tez pishadi.", ru: 'Совет: режьте говядину тонко поперёк волокон для мягкости.' }
+          },
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Simmer Sauce & Toss', uz: "Qayla pishirish va aralashtirish", ru: 'Томатный соус и подача' },
+            text: { en: 'Add diced tomatoes, a splash of noodle water, salt, and coriander. Simmer 3 minutes, pour hot over noodles, and serve immediately.', uz: "To'g'ralgan pomidor, ozgina qaynatma suv, tuz va kashnich urug'i qo'shib 3 daqiqa qaynating. Issiq lag'mon ustiga quyib torting!", ru: 'Добавьте нарезанные томаты, немного воды, соль и кориандр. Протушите 3 минуты, залейте лапшу и сразу подавайте.' },
+            tip: { en: 'Beginner tip: Add a drop of vinegar or fresh cilantro at the end for authentic taste.', uz: "Maslahat: Oxirida ko'kat sepsangiz ta'mi yanada boyiydi.", ru: 'Совет: добавьте свежую кинзу перед подачей для настоящего аромата.' }
+          }
+        ]
+      },
+      {
+        id: 'crispy-somsa',
+        categories: ['Uzbek Classics'],
+        primaryCategory: 'Uzbek Classics',
+        prepMin: 20,
+        rating: 4.9,
+        reviews: '1.8k',
+        art: 'somsa',
+        photo: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['beef_mince', 'puff_dough', 'onions'],
+        title: { en: 'Crispy Beef Somsa', uz: "Qarsildoq Go'shtli Somsa", ru: 'Хрустящая самса с говядиной' },
+        desc: {
+          en: 'Golden flaky Uzbek pastry triangles stuffed with juicy spiced halal beef, finely chopped sweet onions, and toasted sesame.',
+          uz: "Shirali halol mol go'shti, mayda to'g'ralgan piyoz va zira bilan to'ldirilgan oltinrang qarsildoq somsa.",
+          ru: 'Золотистая слоёная узбекская самса с сочной пряной халяль говядиной, мелко нарезанным луком и зирой.'
+        },
+        steps: [
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Mix Juicy Beef Filling', uz: 'Shirali qiyma tayyorlash', ru: 'Приготовить сочную начинку' },
+            text: { en: 'Finely dice onions (equal amount to meat keeps somsa juicy!). Mix with halal beef, salt, black pepper, and crushed zira.', uz: "Piyozni juda mayda to'g'rang (go'sht bilan teng miqdorda bo'lsa somsa shirali chiqadi!). Go'sht, tuz, murch va zira bilan aralashtiring.", ru: 'Мелко порубите лук (столько же, сколько мяса — для сочности!). Смешайте с говядиной, солью, перцем и зирой.' },
+            tip: { en: 'Beginner tip: Squeeze the onions gently with salt before mixing.', uz: "Maslahat: Piyozni tuz bilan biroz ezib aralashtiring.", ru: 'Совет: слегка помните лук с солью перед смешиванием.' }
+          },
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Fold Pastry Triangles', uz: 'Somsalarni uchburchak tugish', ru: 'Сформировать треугольники' },
+            text: { en: 'Cut thawed puff pastry into 12 cm squares, place 1.5 spoons of filling in the center, and fold into neat sealed triangles.', uz: "Somsa xamirini 12 sm kvadratlarga bo'ling, o'rtasiga 1,5 qoshiq qiyma solib chiroyli uchburchak shaklida tugib chiqing.", ru: 'Нарежьте слоёное тесто квадратами 12 см, выложите 1,5 ложки начинки в центр и аккуратно защипните в треугольники.' },
+            tip: { en: 'Beginner tip: Place seam-side down on parchment paper so juices stay inside.', uz: "Maslahat: Tugilgan tomonini pastga qaratib listga tering.", ru: 'Совет: выкладывайте самсу швом вниз на пергамент.' }
+          },
+          {
+            seconds: 720,
+            photo: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Bake Until Golden & Crisp', uz: 'Qizarguncha duxovkada pishirish', ru: 'Выпечь до золотистой корочки' },
+            text: { en: 'Brush tops with water or beaten egg, sprinkle sesame seeds, and bake at 200°C for 12–15 minutes until puffed and deeply golden.', uz: "Ustiga suv yoki tuxum surtib kunjut seping va 200°C duxovkada 12–15 daqiqa tillarang qarsildoq bo'lguncha pishiring.", ru: 'Смажьте верх яйцом или водой, посыпьте кунжутом и выпекайте при 200°C 12–15 минут до румяной хрустящей корочки.' },
+            tip: { en: 'Beginner tip: Let somsa cool 2 minutes before biting — the broth inside is hot!', uz: "Maslahat: Pishgach 2 daqiqa sovuting — ichidagi seli issiq bo'ladi!", ru: 'Совет: дайте самсе остыть 2 минуты — бульон внутри очень горячий!' }
+          }
+        ]
+      },
+      {
+        id: 'kazan-kebab',
+        categories: ['Uzbek Classics'],
+        primaryCategory: 'Uzbek Classics',
+        prepMin: 35,
+        rating: 4.9,
+        reviews: '1.6k',
+        art: 'kazankebab',
+        photo: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['lamb', 'potatoes', 'onions', 'garlic', 'herbs'],
+        title: { en: 'Kazan Kebab', uz: 'Qozon Kabob', ru: 'Казан-кебаб' },
+        desc: {
+          en: 'Crispy golden baby potatoes and melt-in-your-mouth seared halal lamb steamed together in a kazan with zira, garlic, and pickled onion rings.',
+          uz: "Qozonda tillarang qovurilgan kartoshka va zira bilan dimlab pishirilgan yumshoq halol qo'y go'shti.",
+          ru: 'Румяный золотистый картофель и нежнейшая обжаренная халяль баранина, томлённые вместе в казане с зирой и чесноком.'
+        },
+        steps: [
+          {
+            seconds: 480,
+            photo: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Crisp Golden Potatoes', uz: 'Kartoshkani tillarang qovurish', ru: 'Обжарить картофель до корочки' },
+            text: { en: 'Peel and halve potatoes, pat dry completely, and fry in hot oil in the kazan for 8 minutes until golden crust forms. Remove to a plate.', uz: "Kartoshkani archib quriting va qizigan qozonda 8 daqiqa tillarang qobiq hosil bo'lguncha qovuring, so'ng idishga oling.", ru: 'Очистите и обсушите картофель, обжарьте в разогретом казане 8 минут до золотистой корочки и временно выньте.' },
+            tip: { en: 'Beginner tip: Dry potatoes with a towel before frying so oil doesn’t splatter.', uz: "Maslahat: Yog' sachramasligi uchun kartoshkani sochiq bilan quriting.", ru: 'Совет: обязательно обсушите картофель перед жаркой.' }
+          },
+          {
+            seconds: 480,
+            photo: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Sear Spiced Halal Lamb', uz: "Ziravorli qo'y go'shtini qovurish", ru: 'Обжарить пряную баранину' },
+            text: { en: 'Rub halal lamb pieces with salt, coriander, and zira. Sear on high heat in the same kazan for 8 minutes until deeply caramelized.', uz: "Qo'y go'shtiga tuz, kashnich va zira surtib, o'sha qozonda baland olovda 8 daqiqa qizarguncha qovuring.", ru: 'Натрите баранину солью, кориандром и зирой. Обжарьте в том же казане на сильном огне 8 минут до румяной корочки.' },
+            tip: { en: 'Beginner tip: Avoid crowding the kazan so every piece browns cleanly.', uz: "Maslahat: Go'sht bo'laklarini bir qatorda joylashtiring.", ru: 'Совет: выкладывайте кусочки мяса в один слой.' }
+          },
+          {
+            seconds: 900,
+            photo: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Steam Together & Garnish', uz: "Birga dimlash va bezash", ru: 'Потомить вместе и подать' },
+            text: { en: 'Place golden potatoes back on top of the lamb with smashed garlic and 3 tbsp water. Cover tightly on low heat for 15 min. Top with fresh onion rings and herbs.', uz: "Kartoshka va sarimsoqni go'sht ustiga terib, 3 qoshiq suv quying va past olovda 15 daqiqa dimlang. Ustiga piyoz halqalari va ko'kat seping.", ru: 'Верните картофель поверх мяса с чесноком и 3 ст. л. воды. Накройте на слабом огне на 15 мин. Подавайте с кольцами лука и зеленью.' },
+            tip: { en: 'Beginner tip: Toss sliced onions with a pinch of salt and sumac for crisp garnish.', uz: "Maslahat: Piyozga ozgina tuz va ko'kat qo'shib torting.", ru: 'Совет: сбрызните лук уксусом и зеленью для классической подачи.' }
+          }
+        ]
+      },
+      {
+        id: 'mastava',
+        categories: ['Uzbek Classics', '15-Min', 'Soups'],
+        primaryCategory: 'Soups',
+        prepMin: 15,
+        rating: 4.8,
+        reviews: '920',
+        art: 'mastava',
+        photo: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['beef_mince', 'rice', 'tomatoes', 'onions'],
+        title: { en: 'Mastava Rice Soup', uz: "Mastava (Guruchli Sho'rva)", ru: 'Мастава (Узбекский рисовый суп)' },
+        desc: {
+          en: 'Comforting 15-minute Uzbek tomato-rice soup simmered with savory halal beef, sweet onions, and aromatic herbs — delicious with a spoon of qatiq.',
+          uz: "15 daqiqada pishadigan mazali halol go'sht, pomidor va guruchli o'zbek mastavasi — qatiq bilan yanada lazzatli.",
+          ru: 'Ароматный узбекский суп за 15 минут с халяль говядиной, томатами и рисом — идеально подавать с ложкой катыка.'
+        },
+        steps: [
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Sauté Beef, Onion & Tomato', uz: "Qiyma, piyoz va pomidorni qovurish", ru: 'Обжарить фарш, лук и томаты' },
+            text: { en: 'In a medium pot, brown halal ground beef with diced onions for 3 minutes, then stir in chopped tomatoes, salt, and a pinch of zira.', uz: "Qozonchada halol qiymani to'g'ralgan piyoz bilan 3 daqiqa qovuring, so'ng pomidor, tuz va zira qo'shib aralashtiring.", ru: 'В кастрюле обжарьте халяль фарш с нарезанным луком 3 минуты, затем добавьте томаты, соль и щепотку зиры.' },
+            tip: { en: 'Beginner tip: Cooking the tomatoes for 1 minute deepens the soup color.', uz: "Maslahat: Pomidorni 1 daqiqa yaxshilab qovursangiz sho'rva rangi chiroyli chiqadi.", ru: 'Совет: обжарьте томаты 1 минуту для насыщенного цвета бульона.' }
+          },
+          {
+            seconds: 600,
+            photo: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Simmer With Lazer Rice', uz: 'Guruch bilan qaynatish', ru: 'Варить с рисом Лазер' },
+            text: { en: 'Pour in 1 liter of hot water, bring to a gentle boil, add rinsed Lazer rice, and simmer covered for 10 minutes until grains are tender.', uz: "1 litr qaynoq suv quyib qaynating, yuvilgan guruchni solib qopqoq ostida 10 daqiqa yumshaguncha pishiring.", ru: 'Влейте 1 литр кипятка, добавьте промытый рис Лазер и варите под крышкой 10 минут до мягкости риса.' },
+            tip: { en: 'Beginner tip: Stir once halfway so rice does not settle at the bottom.', uz: "Maslahat: Guruch tagiga yopishmasligi uchun o'rtasida bir marta aralashtiring.", ru: 'Совет: перемешайте один раз в середине варки.' }
+          },
+          {
+            seconds: 60,
+            photo: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Ladle & Top With Qatiq', uz: 'Qatiq bilan dasturxonga tortish', ru: 'Подать с катыком и зеленью' },
+            text: { en: 'Ladle hot Mastava into deep kosas (bowls) and finish with fresh pepper and a spoonful of cool qatiq if on hand.', uz: "Issiq mastavani kosalarga suzib, murch va xohishga ko'ra bir qoshiq salqin qatiq qo'shib torting.", ru: 'Разлейте горячую маставу по пиалам и добавьте свежемолотый перец и ложку прохладного катыка.' },
+            tip: { en: 'Beginner tip: Tastes even richer after resting 2 minutes off the heat.', uz: "Maslahat: Olovdan olgach 2 daqiqa tursa yanada mazali bo'ladi.", ru: 'Совет: дайте супу настояться 2 минуты перед подачей.' }
+          }
+        ]
+      },
+      {
+        id: 'shakshuka',
+        categories: ['Breakfast', '15-Min'],
+        primaryCategory: 'Breakfast',
+        prepMin: 12,
+        rating: 4.9,
+        reviews: '840',
+        art: 'shakshuka',
+        photo: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['eggs', 'tomatoes', 'onions', 'garlic', 'non'],
+        title: { en: '12-Min Shakshuka & Non', uz: '12 daqiqalik Shakshuka va Non', ru: 'Шакшука с лепёшкой за 12 мин' },
+        desc: {
+          en: 'Warm spiced tomato-garlic skillet topped with soft-poached eggs and crispy warm tandoor non for a fast protein breakfast.',
+          uz: "Ziravorli pomidor-sarimsoq qaylasida pishirilgan yumshoq tuxum va issiq tandir nonli tez nonushta.",
+          ru: 'Ароматный томатно-чесночный соус на сковороде с нежными яйцами и тёплой лепёшкой для быстрого завтрака.'
+        },
+        steps: [
+          {
+            seconds: 180,
+            photo: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Sauté Onion & Garlic', uz: 'Piyoz va sarimsoqni qovurish', ru: 'Обжарить лук и чеснок' },
+            text: { en: 'Dice onions and mince garlic. Sauté in a warm skillet with oil for 3 minutes until soft and fragrant.', uz: "Piyoz va sarimsoqni mayda to'g'rab, qizigan tovada 3 daqiqa yumshaguncha qovuring.", ru: 'Мелко нарежьте лук и чеснок. Обжарьте на сковороде с маслом 3 минуты до мягкости.' },
+            tip: { en: 'Beginner tip: Medium heat keeps garlic sweet instead of bitter.', uz: "Maslahat: Sarimsoq kuyib ketmasligi uchun olovni o'rtacha tuting.", ru: 'Совет: держите средний огонь, чтобы чеснок не подгорел.' }
+          },
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Simmer Tomato Base', uz: 'Pomidor qaylasini pishirish', ru: 'Приготовить томатную основу' },
+            text: { en: 'Add chopped tomatoes, paprika, salt, and cumin. Simmer 4 minutes until thick enough to hold a spoon mark.', uz: "To'g'ralgan pomidor, paprika, tuz va zira qo'shib, 4 daqiqa quyuqlashguncha dimlang.", ru: 'Добавьте нарезанные томаты, паприку, соль и зиру. Тушите 4 минуты до лёгкого загустения.' },
+            tip: { en: 'Beginner tip: Crush juicy tomatoes lightly with the back of a spoon.', uz: "Maslahat: Pomidorlarni qoshiq orqasi bilan biroz ezing.", ru: 'Совет: слегка разомните томаты ложкой для густого соуса.' }
+          },
+          {
+            seconds: 240,
+            photo: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Poach Eggs & Serve With Non', uz: 'Tuxum pishirish va non bilan tortish', ru: 'Вбить яйца и подать с лепёшкой' },
+            text: { en: 'Make 3 small wells, crack in the eggs, cover with a lid for 4 minutes until whites set, and serve right away with warm non.', uz: "Qaylada 3 ta chuqurcha ochib tuxumlarni chaqing, qopqoq yopib 4 daqiqa pishiring va issiq tandir non bilan torting.", ru: 'Сделайте 3 углубления, вбейте яйца, накройте крышкой на 4 минуты и подавайте с тёплой лепёшкой.' },
+            tip: { en: 'Beginner tip: Take off heat while yolks are still slightly glossy.', uz: "Maslahat: Sarig'i yumshoq bo'lishi uchun oq qismi pishishi bilan oling.", ru: 'Совет: снимайте с огня, как только схватится белок.' }
+          }
+        ]
+      },
+      {
+        id: 'date-oats',
+        categories: ['Breakfast', '15-Min'],
+        primaryCategory: 'Breakfast',
+        prepMin: 5,
+        rating: 4.8,
+        reviews: '520',
+        art: 'oats',
+        photo: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
+        ingredients: ['oats', 'dates', 'qatiq'],
+        title: { en: 'Date & Qatiq Power Oats', uz: "Xurmo va Qatiqli Suli Bo'tqasi", ru: 'Овсянка с финиками и катыком' },
+        desc: {
+          en: 'No-cook 5-minute sunnah-inspired breakfast bowl with creamy Uzbek qatiq, rolled oats, and sweet chopped Medjool dates.',
+          uz: "Pishirishsiz 5 daqiqada tayyor bo'ladigan foydali xurmo, suli yormasi va qatiqli energiyaga boy nonushta.",
+          ru: 'Быстрый полезный завтрак за 5 минут без варки с нежным катыком, овсяными хлопьями и сладкими финиками.'
+        },
+        steps: [
+          {
+            seconds: 60,
+            photo: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Combine Oats & Qatiq', uz: 'Suli va qatiqni aralashtirish', ru: 'Смешать овсянку и катык' },
+            text: { en: 'Add 1/2 cup rolled oats and 1 cup creamy qatiq into a bowl or jar and stir well.', uz: "Kosaga yarim stakan suli yormasi va 1 stakan quyuq qatiq solib yaxshilab aralashtiring.", ru: 'Смешайте полстакана овсяных хлопьев и стакан катыка в миске или банке.' },
+            tip: { en: 'Beginner tip: Add 2 spoons of warm water if you prefer a softer bowl.', uz: "Maslahat: Yumshoqroq bo'lishi uchun 2 qoshiq iliq suv qo'shishingiz mumkin.", ru: 'Совет: добавьте 2 ложки тёплой воды для более нежной текстуры.' }
+          },
+          {
+            seconds: 120,
+            photo: 'https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80',
+            title: { en: 'Chop Dates & Top', uz: "Xurmo qo'shish va bezash", ru: 'Нарезать финики и украсить' },
+            text: { en: 'Pit and finely chop 4 Medjool dates. Mix half into the oats for natural sweetness and arrange the rest on top with cinnamon.', uz: "4 ta xurmoning danagini olib mayda to'g'rang. Yarmini ichiga aralashtiring, qolganini ustiga bezak qilib qo'ying.", ru: 'Удалите косточки из 4 фиников и мелко нарежьте. Половину вмешайте внутрь, остальное выложите сверху с корицей.' },
+            tip: { en: 'Beginner tip: Prep 2 jars at night for instant grab-and-go mornings.', uz: "Maslahat: Kechqurun tayyorlab qo'ysangiz ertalab 1 daqiqada tayyor!", ru: 'Совет: можно приготовить с вечера — утром завтрак сразу готов.' }
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       3. TASHKENT REAL MARKETS (CHORSU, KORZINKA, HAVAS, MAKRO)
+       ============================================================ */
+    const TASHKENT_AREAS = [
+      { id: 'chorsu',   lat: 41.3228, lng: 69.2392, name: { en: 'Chorsu / Eski Shahar', uz: 'Chorsu / Eski Shahar', ru: 'Чорсу / Старый город' } },
+      { id: 'mirobod',  lat: 41.2955, lng: 69.2730, name: { en: 'Mirobod (Oybek)',      uz: 'Mirobod (Oybek)',      ru: 'Мирабад (Ойбек)' } },
+      { id: 'chilonzor',lat: 41.2905, lng: 69.2238, name: { en: 'Chilonzor / Novza',    uz: 'Chilonzor / Novza',    ru: 'Чиланзар / Новза' } },
+      { id: 'amirtemur',lat: 41.3111, lng: 69.2797, name: { en: 'Amir Temur Square',    uz: 'Amir Temur xiyoboni',  ru: 'Сквер Амира Темура' } },
+      { id: 'biy',      lat: 41.3268, lng: 69.3265, name: { en: "Buyuk Ipak Yo'li",     uz: "Buyuk Ipak Yo'li",     ru: 'Буюк Ипак Йули' } }
+    ];
+
+    const MARKETS = [
+      {
+        id: 'chorsu-bazaar',
+        name: 'Chorsu Bazaar — Halal Meat & Produce',
+        shortName: 'Chorsu Bazaar',
+        brand: 'Chorsu',
+        featured: true,
+        lat: 41.3267,
+        lng: 69.2348,
+        rating: '4.9',
+        hours: '06:00 – 20:00',
+        tag: { en: 'Halal Certified', uz: 'Halol sertifikat', ru: 'Халяль базар' }
+      },
+      {
+        id: 'korzinka-mirobod',
+        name: 'Korzinka — Mirobod',
+        shortName: 'Korzinka Mirobod',
+        brand: 'Korzinka',
+        featured: false,
+        lat: 41.2948,
+        lng: 69.2742,
+        rating: '4.9',
+        hours: '08:00 – 23:00',
+        tag: { en: 'Halal Supermarket', uz: 'Halol supermarket', ru: 'Супермаркет' }
+      },
+      {
+        id: 'korzinka-amirtemur',
+        name: 'Korzinka — Amir Temur',
+        shortName: 'Korzinka Center',
+        brand: 'Korzinka',
+        featured: false,
+        lat: 41.3168,
+        lng: 69.2815,
+        rating: '4.8',
+        hours: '08:00 – 23:00',
+        tag: { en: 'Fresh & Fast', uz: 'Yangi mahsulotlar', ru: 'Свежие продукты' }
+      },
+      {
+        id: 'havas-novza',
+        name: 'Havas Market — Chilonzor',
+        shortName: 'Havas Market',
+        brand: 'Havas',
+        featured: false,
+        lat: 41.2896,
+        lng: 69.2225,
+        rating: '4.7',
+        hours: '08:00 – 22:00',
+        tag: { en: 'Budget Discounter', uz: 'Arzon narxlar', ru: 'Выгодные цены' }
+      },
+      {
+        id: 'makro-biy',
+        name: "Makro — Buyuk Ipak Yo'li",
+        shortName: 'Makro BIY',
+        brand: 'Makro',
+        featured: false,
+        lat: 41.3264,
+        lng: 69.3282,
+        rating: '4.8',
+        hours: '08:00 – 23:00',
+        tag: { en: 'Wide Halal Choice', uz: 'Keng tanlov', ru: 'Большой выбор' }
+      }
+    ];
+
+    /* ============================================================
+       4. STATE & LOCALSTORAGE PERSISTENCE
+       ============================================================ */
+    const DEFAULT_STATE = {
+      lang: 'en',
+      pantryInStock: ['lamb', 'rice', 'carrots', 'onions', 'garlic', 'qatiq'],
+      pantryUsed: ['non', 'tomatoes'],
+      groceryList: [
+        { id: 'lamb', price: 45000, bought: true, fromRecipeId: 'tashkent-palov' },
+        { id: 'rice', price: 8000, bought: true, fromRecipeId: 'tashkent-palov' },
+        { id: 'carrots', price: 5000, bought: false, fromRecipeId: 'tashkent-palov' },
+        { id: 'zira_chickpeas', price: 10000, bought: false, fromRecipeId: 'tashkent-palov' }
+      ],
+      favorites: ['tashkent-palov', 'quick-lagman'],
+      selectedMarketId: null,
+      navigatingMarketId: null,
+      customItems: {},
+      userLoc: { lat: 41.3228, lng: 69.2392, mode: 'area', areaId: 'chorsu' }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          lang: ['uz', 'ru', 'en'].includes(parsed.lang) ? parsed.lang : 'en',
+          pantryInStock: Array.isArray(parsed.pantryInStock) ? parsed.pantryInStock : DEFAULT_STATE.pantryInStock,
+          pantryUsed: Array.isArray(parsed.pantryUsed) ? parsed.pantryUsed : DEFAULT_STATE.pantryUsed,
+          groceryList: Array.isArray(parsed.groceryList) ? parsed.groceryList : DEFAULT_STATE.groceryList,
+          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+          selectedMarketId: parsed.selectedMarketId || null,
+          navigatingMarketId: parsed.navigatingMarketId || null,
+          customItems: parsed.customItems && typeof parsed.customItems === 'object' ? parsed.customItems : {},
+          userLoc: parsed.userLoc && typeof parsed.userLoc.lat === 'number' ? parsed.userLoc : DEFAULT_STATE.userLoc
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    let currentTab = 'discover';
+    let currentFilter = 'All';
+    let discoverQuery = '';
+    let marketQuery = '';
+    let activeRecipeId = null;
+    let detailReturnTab = 'discover';
+
+    // Cooking mode timer state
+    let cookStepIdx = 0;
+    let timerTotal = 180;
+    let timerLeft = 180;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    let chatLog = [{ role: 'bot', isWelcome: true }];
+
+    function t() { return I18N[state.lang] || I18N.en; }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateNavBadges();
+    }
+
+    function formatPrice(amount) {
+      const n = Math.round(Number(amount) || 0);
+      const formatted = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `${formatted} ${t().currency}`;
+    }
+
+    function getIngredientName(id) {
+      if (INGREDIENTS[id]) return INGREDIENTS[id].name[state.lang] || INGREDIENTS[id].name.en;
+      if (state.customItems && state.customItems[id]) return state.customItems[id].name;
+      const g = state.groceryList.find(item => item.id === id);
+      if (g && g.customName) return g.customName;
+      return id.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function getIngredientPrice(id) {
+      if (INGREDIENTS[id]) return INGREDIENTS[id].price;
+      if (state.customItems && state.customItems[id]) return Number(state.customItems[id].price);
+      const g = state.groceryList.find(item => item.id === id);
+      if (g) return Number(g.price);
+      return 15000;
+    }
+
+    function getRecipeTitle(r) { return r.title[state.lang] || r.title.en; }
+    function getRecipeDesc(r) { return r.desc[state.lang] || r.desc.en; }
+    function getStepTitle(s) { return s.title[state.lang] || s.title.en; }
+    function getStepText(s) { return s.text[state.lang] || s.text.en; }
+    function getStepTip(s) { return s.tip ? (s.tip[state.lang] || s.tip.en) : ''; }
+
+    function recipeCost(recipe) {
+      return recipe.ingredients.reduce((sum, id) => sum + (INGREDIENTS[id] ? INGREDIENTS[id].price : 10000), 0);
+    }
+
+    function getRecipeMatch(recipe) {
+      const inStockSet = new Set(state.pantryInStock);
+      const have = recipe.ingredients.filter(id => inStockSet.has(id));
+      const missing = recipe.ingredients.filter(id => !inStockSet.has(id));
+      const pct = Math.round((have.length / recipe.ingredients.length) * 100);
+      return { have, missing, pct };
+    }
+
+    /* ============================================================
+       5. HAVERSINE DISTANCE & TASHKENT MAP PROJECTION
+       ============================================================ */
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = (deg) => deg * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getMarketsWithDistance() {
+      const { lat, lng } = state.userLoc;
+      return MARKETS.map(m => {
+        const km = haversineKm(lat, lng, m.lat, m.lng);
+        const walkMin = Math.max(2, Math.round(km / 0.08));
+        return { ...m, km, kmStr: km < 10 ? km.toFixed(1) : Math.round(km).toString(), walkMin };
+      }).sort((a, b) => a.km - b.km);
+    }
+
+    function projectToMap(lat, lng) {
+      const latMin = 41.280, latMax = 41.342;
+      const lngMin = 69.210, lngMax = 69.342;
+      const nx = (lng - lngMin) / (lngMax - lngMin);
+      const ny = 1 - (lat - latMin) / (latMax - latMin);
+      const x = Math.max(26, Math.min(334, 24 + nx * 312));
+      const y = Math.max(44, Math.min(236, 36 + ny * 198));
+      return { x: Math.round(x), y: Math.round(y) };
+    }
+
+    /* ============================================================
+       6. INLINE SVG FALLBACK ILLUSTRATIONS & PHOTO RENDERING
+       ============================================================ */
+    function getRecipeSVG(artKey) {
+      const svgs = {
+        palov: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#F4EDE1"/><circle cx="180" cy="95" r="76" fill="#14532D"/><circle cx="180" cy="95" r="66" fill="#FAF7F2"/><circle cx="180" cy="95" r="56" fill="#F1D99C"/><rect x="142" y="76" width="32" height="10" rx="5" fill="#E9B22E" transform="rotate(-14 158 81)"/><rect x="186" y="84" width="34" height="10" rx="5" fill="#E2A41E" transform="rotate(16 203 89)"/><circle cx="164" cy="94" r="14" fill="#6D3B22"/><circle cx="198" cy="100" r="14" fill="#5D301A"/><circle cx="180" cy="70" r="13" fill="#FFFDF8" stroke="#D7CEBC" stroke-width="2"/><circle cx="152" cy="116" r="5" fill="#C2410C"/><circle cx="210" cy="114" r="5" fill="#C2410C"/></svg>`,
+        lagman: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#F6EFE6"/><circle cx="180" cy="94" r="74" fill="#14532D"/><circle cx="180" cy="94" r="63" fill="#D96B43"/><path d="M128 96 Q156 64 184 96 T234 94" fill="none" stroke="#F8D788" stroke-width="9" stroke-linecap="round"/><path d="M134 114 Q166 84 198 114 T230 108" fill="none" stroke="#F3C86A" stroke-width="9" stroke-linecap="round"/><circle cx="154" cy="84" r="11" fill="#5F321D"/><circle cx="204" cy="86" r="11" fill="#5F321D"/><rect x="170" y="96" width="22" height="10" rx="5" fill="#2E7D32"/></svg>`,
+        somsa: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#F5EFE5"/><ellipse cx="180" cy="142" rx="110" ry="20" fill="#E3DACB"/><polygon points="118,132 162,56 206,132" fill="#DC9F4A" stroke="#B97B2B" stroke-width="3" stroke-linejoin="round"/><polygon points="168,136 212,62 256,136" fill="#E5AE5E" stroke="#B97B2B" stroke-width="3" stroke-linejoin="round"/><circle cx="162" cy="92" r="2.5" fill="#FFF7E6"/><circle cx="154" cy="106" r="2.5" fill="#FFF7E6"/><circle cx="212" cy="98" r="2.5" fill="#FFF7E6"/><circle cx="222" cy="110" r="2.5" fill="#FFF7E6"/></svg>`,
+        kazankebab: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#F2ECE2"/><ellipse cx="180" cy="98" rx="106" ry="64" fill="#262E28"/><ellipse cx="180" cy="96" rx="92" ry="54" fill="#3B423D"/><circle cx="146" cy="88" r="18" fill="#E2A94B"/><circle cx="214" cy="92" r="18" fill="#D89D3D"/><circle cx="178" cy="118" r="17" fill="#E2A94B"/><circle cx="178" cy="84" r="20" fill="#6C3720"/><circle cx="152" cy="112" r="16" fill="#5C2D18"/><circle cx="204" cy="112" r="15" fill="#6C3720"/><circle cx="180" cy="70" r="5" fill="#2E7D32"/></svg>`,
+        mastava: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#EFF3EE"/><circle cx="180" cy="94" r="74" fill="#14532D"/><circle cx="180" cy="94" r="64" fill="#C2410C"/><circle cx="180" cy="94" r="56" fill="#D65A28"/><circle cx="180" cy="94" r="20" fill="#FAF7F2"/><circle cx="148" cy="86" r="8" fill="#5D301A"/><circle cx="212" cy="102" r="8" fill="#5D301A"/><circle cx="164" cy="122" r="5" fill="#F5E4B8"/><circle cx="200" cy="72" r="5" fill="#F5E4B8"/><circle cx="180" cy="94" r="5" fill="#14532D"/></svg>`,
+        shakshuka: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#F4EDE1"/><ellipse cx="180" cy="100" rx="106" ry="64" fill="#2A322C"/><ellipse cx="180" cy="98" rx="92" ry="54" fill="#C2410C"/><circle cx="145" cy="88" r="22" fill="#FFFDF8"/><circle cx="145" cy="88" r="10" fill="#F2AE2E"/><circle cx="208" cy="84" r="21" fill="#FFFDF8"/><circle cx="208" cy="84" r="10" fill="#F2AE2E"/><circle cx="176" cy="118" r="20" fill="#FFFDF8"/><circle cx="176" cy="118" r="9.5" fill="#F2AE2E"/></svg>`,
+        oats: `<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#EFEAE0"/><circle cx="180" cy="96" r="70" fill="#14532D"/><circle cx="180" cy="96" r="60" fill="#FAF7F2"/><circle cx="180" cy="96" r="50" fill="#F2E6D1"/><ellipse cx="160" cy="84" rx="16" ry="10" transform="rotate(-18 160 84)" fill="#7A3E20"/><ellipse cx="198" cy="82" rx="15" ry="9" transform="rotate(18 198 82)" fill="#6B3318"/><ellipse cx="182" cy="112" rx="16" ry="10" fill="#7A3E20"/></svg>`
+      };
+      return svgs[artKey] || svgs.palov;
+    }
+
+    function renderMedia(photoUrl, altText, artKey) {
+      return `<img class="recipe-photo" src="${photoUrl}" alt="${escapeHtml(altText)}" loading="lazy" onerror="window.__fallbackSVG(this,'${artKey}')" />`;
+    }
+
+    window.__fallbackSVG = function(imgEl, artKey) {
+      if (!imgEl || !imgEl.parentNode) return;
+      const wrap = document.createElement('div');
+      wrap.style.width = '100%';
+      wrap.style.height = '100%';
+      wrap.innerHTML = getRecipeSVG(artKey);
+      imgEl.replaceWith(wrap);
+    };
+
+    function checkIconSVG() {
+      return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    }
+
+    /* ============================================================
+       7. LANGUAGE APPLICATION & NAVIGATION
+       ============================================================ */
+    function applyLanguageUI() {
+      const L = t();
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+
+      document.getElementById('nav-discover').textContent = L.nav.discover;
+      document.getElementById('nav-wtc').textContent = L.nav.wtc;
+      document.getElementById('nav-list').textContent = L.nav.list;
+      document.getElementById('nav-markets').textContent = L.nav.markets;
+      document.getElementById('nav-pantry').textContent = L.nav.pantry;
+
+      document.getElementById('t-discover-title').textContent = L.discoverTitle;
+      document.getElementById('t-halal-badge').textContent = L.halalBadge;
+      document.getElementById('discover-search').placeholder = L.searchRecipes;
+      document.querySelectorAll('#discover-filters .filter-pill').forEach(p => {
+        p.textContent = L.filters[p.dataset.filter] || p.dataset.filter;
+      });
+      document.getElementById('t-detail-header').textContent = L.detailHeader;
+
+      document.getElementById('t-wtc-title').textContent = L.wtcTitle;
+      document.getElementById('t-synced-badge').textContent = L.syncedBadge;
+      document.getElementById('t-fridge-heading').textContent = L.fridgeHeading;
+      document.getElementById('t-tap-toggle').textContent = L.tapToggle;
+      document.getElementById('t-matching-heading').textContent = L.matchingHeading;
+      document.getElementById('t-chat-title').textContent = L.chatTitle;
+      document.getElementById('t-offline-pill').textContent = L.offlinePill;
+      document.getElementById('chat-input').placeholder = L.chatPlaceholder;
+      document.getElementById('t-chat-send').textContent = L.chatSend;
+
+      const qpEl = document.getElementById('quick-prompts');
+      qpEl.innerHTML = L.quickPrompts.map(q => `<button class="prompt-chip" data-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('');
+      qpEl.querySelectorAll('.prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleChatQuery(chip.dataset.prompt));
+      });
+
+      document.getElementById('t-list-title').textContent = L.listTitle;
+      document.getElementById('clear-bought-btn').textContent = L.clearBought;
+      document.getElementById('custom-item-name').placeholder = L.customItemPh;
+      document.getElementById('custom-item-price').placeholder = L.customPricePh;
+      document.getElementById('t-add-btn').textContent = L.addBtn;
+      document.getElementById('t-needed-heading').textContent = L.neededHeading;
+      document.getElementById('t-tap-bought-hint').textContent = L.tapBoughtHint;
+      document.getElementById('t-total-cost-label').textContent = L.totalCostLabel;
+      document.getElementById('t-find-market-btn').textContent = L.findMarketBtn;
+
+      document.getElementById('t-markets-title').textContent = L.marketsTitle;
+      document.getElementById('t-tashkent-badge').textContent = L.tashkentBadge;
+      document.getElementById('t-locate-btn').textContent = L.locateBtn;
+      document.getElementById('market-search').placeholder = L.searchMarketsPh;
+      document.getElementById('t-all-stores-heading').textContent = L.allStoresHeading;
+
+      const areaSel = document.getElementById('area-select');
+      areaSel.innerHTML = TASHKENT_AREAS.map(a =>
+        `<option value="${a.id}" ${state.userLoc.areaId === a.id ? 'selected' : ''}>${a.name[state.lang] || a.name.en}</option>`
+      ).join('');
+
+      document.getElementById('t-pantry-title').textContent = L.pantryTitle;
+      document.getElementById('t-saved-offline-badge').textContent = L.savedOffline;
+      document.getElementById('t-stat-instock').textContent = L.statInStock;
+      document.getElementById('t-stat-used').textContent = L.statUsed;
+      document.getElementById('t-pantry-instock-heading').textContent = L.statInStock;
+      document.getElementById('t-pantry-sync-note').textContent = L.pantrySyncNote;
+      document.getElementById('t-pantry-used-heading').textContent = L.statUsed;
+      document.getElementById('t-pantry-restock-note').textContent = L.pantryRestockNote;
+
+      if (document.getElementById('screen-detail').classList.contains('active') && activeRecipeId) {
+        openRecipeDetail(activeRecipeId, detailReturnTab);
+      } else if (document.getElementById('screen-cook').classList.contains('active') && activeRecipeId) {
+        renderCookStep();
+      } else {
+        renderDiscover();
+        renderWhatToCook();
+        renderGroceryList();
+        renderMarkets();
+        renderPantry();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function switchTab(tabName) {
+      stopTimer();
+      currentTab = tabName;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${tabName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      document.getElementById('viewport').scrollTop = 0;
+
+      if (tabName === 'discover') renderDiscover();
+      if (tabName === 'cook-suggest') renderWhatToCook();
+      if (tabName === 'list') renderGroceryList();
+      if (tabName === 'markets') renderMarkets();
+      if (tabName === 'pantry') renderPantry();
+    }
+
+    function updateNavBadges() {
+      const unbought = state.groceryList.filter(i => !i.bought).length;
+      const listBadge = document.getElementById('badge-list');
+      listBadge.textContent = unbought;
+      listBadge.style.display = unbought > 0 ? 'inline-flex' : 'none';
+
+      const inStockCount = state.pantryInStock.length;
+      const pantryBadge = document.getElementById('badge-pantry');
+      pantryBadge.textContent = inStockCount;
+      pantryBadge.style.display = inStockCount > 0 ? 'inline-flex' : 'none';
+    }
+
+    /* ============================================================
+       8. SCREEN 1: DISCOVER & RECIPE DETAIL
+       ============================================================ */
+    function renderDiscover() {
+      const L = t();
+      const container = document.getElementById('discover-list');
+      const q = discoverQuery.trim().toLowerCase();
+
+      const filtered = RECIPES.filter(r => {
+        if (currentFilter !== 'All' && !r.categories.includes(currentFilter)) return false;
+        if (q) {
+          const allTitles = `${r.title.en} ${r.title.uz} ${r.title.ru}`.toLowerCase();
+          const inIng = r.ingredients.some(id => {
+            const o = INGREDIENTS[id];
+            return o && `${o.name.en} ${o.name.uz} ${o.name.ru}`.toLowerCase().includes(q);
+          });
+          if (!allTitles.includes(q) && !inIng) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">${L.noRecipes}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const costStr = formatPrice(recipeCost(r));
+        const match = getRecipeMatch(r);
+        return `
+          <article class="recipe-card" data-recipe-id="${r.id}">
+            <div class="recipe-card-img">
+              ${renderMedia(r.photo, getRecipeTitle(r), r.art)}
+              <div class="card-tag-row">
+                <span class="card-chip">${L.categoryLabel[r.primaryCategory] || r.primaryCategory}</span>
+                ${r.prepMin <= 15 ? `<span class="card-chip fast">${r.prepMin} ${L.min}</span>` : ''}
+              </div>
+            </div>
+            <div class="recipe-card-body">
+              <div class="recipe-card-title">${getRecipeTitle(r)}</div>
+              <div class="recipe-meta">
+                <span>${costStr}</span>
+                <span class="dot"></span>
+                <span>${r.prepMin} ${L.min}</span>
+                <span class="dot"></span>
+                <span class="star-text">${r.rating} &#9733;</span>
+              </div>
+              ${match.have.length > 0 ? `<div class="stock-pill-mini">${checkIconSVG()} ${match.have.length}/${r.ingredients.length} ${L.inPantryShort} (${match.pct}% ${L.matchWord})</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.recipe-card').forEach(card => {
+        card.addEventListener('click', () => openRecipeDetail(card.dataset.recipeId, 'discover'));
+      });
+    }
+
+    function openRecipeDetail(recipeId, returnTab = 'discover') {
+      const L = t();
+      activeRecipeId = recipeId;
+      detailReturnTab = returnTab;
+      const r = RECIPES.find(item => item.id === recipeId);
+      if (!r) return;
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-detail').classList.add('active');
+      document.getElementById('viewport').scrollTop = 0;
+
+      document.getElementById('detail-fav-btn').classList.toggle('fav-active', state.favorites.includes(r.id));
+
+      const costStr = formatPrice(recipeCost(r));
+      const inStockSet = new Set(state.pantryInStock);
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="detail-hero">${renderMedia(r.photo, getRecipeTitle(r), r.art)}</div>
+
+        <div class="detail-badges">
+          <span class="meta-pill green">${L.halalBadge}</span>
+          <span class="meta-pill">${r.prepMin} ${L.min}</span>
+          <span class="meta-pill gold">${costStr}</span>
+          <span class="meta-pill gold">${r.rating} &#9733; (${r.reviews})</span>
+        </div>
+
+        <h1 class="detail-title">${getRecipeTitle(r)}</h1>
+        <p class="detail-desc">${getRecipeDesc(r)}</p>
+
+        <div class="section-label">
+          <span>${L.ingredientsLabel} (${r.ingredients.length})</span>
+          <span style="font-size:11.5px;color:var(--forest);font-weight:700;">${L.greenInPantry}</span>
+        </div>
+
+        <div class="ingredient-pills">
+          ${r.ingredients.map(id => {
+            const ing = INGREDIENTS[id];
+            const hasIt = inStockSet.has(id);
+            return `
+              <span class="ing-pill ${hasIt ? 'in-stock' : ''}">
+                ${hasIt ? checkIconSVG() : ''}
+                ${getIngredientName(id)}
+                <span class="ing-price">${formatPrice(ing.price)}</span>
+              </span>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="section-label"><span>${L.stepsOverview} (${r.steps.length})</span></div>
+        <div class="steps-preview">
+          ${r.steps.map((s, idx) => `
+            <div class="step-preview-row">
+              <span class="step-num-dot">${idx + 1}</span>
+              <div>
+                <div style="font-weight:800;color:var(--text-main);">${escapeHtml(getStepTitle(s))}</div>
+                <div style="color:var(--text-muted);">${Math.round(s.seconds / 60)} ${L.min}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="add-ingredients-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            ${L.addIngredientsBtn}
+          </button>
+          <button class="btn btn-orange" id="start-cooking-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            ${L.startCookingBtn} (${r.steps.length} ${L.stepsWord})
+          </button>
+        </div>
+      `;
+
+      document.getElementById('add-ingredients-btn').addEventListener('click', () => addRecipeIngredientsToList(r));
+      document.getElementById('start-cooking-btn').addEventListener('click', () => startCookingMode(r.id));
+    }
+
+    function addRecipeIngredientsToList(recipe) {
+      const L = t();
+      let addedCount = 0;
+      recipe.ingredients.forEach(id => {
+        const ing = INGREDIENTS[id];
+        if (!ing) return;
+        const existing = state.groceryList.find(item => item.id === id);
+        if (!existing) {
+          state.groceryList.push({ id: ing.id, price: ing.price, bought: false, fromRecipeId: recipe.id });
+          addedCount++;
+        } else if (existing.bought) {
+          existing.bought = false;
+          existing.fromRecipeId = recipe.id;
+          addedCount++;
+        }
+      });
+      saveState();
+      showToast(addedCount > 0 ? L.toasts.addedList(addedCount) : L.toasts.alreadyList);
+      renderGroceryList();
+    }
+
+    /* ============================================================
+       9. STEP-BY-STEP COOKING MODE WITH STEP PHOTOS & TIMER
+       ============================================================ */
+    function startCookingMode(recipeId) {
+      activeRecipeId = recipeId;
+      cookStepIdx = 0;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-cook').classList.add('active');
+      document.getElementById('viewport').scrollTop = 0;
+      renderCookStep();
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerRunning = false;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderCookStep() {
+      stopTimer();
+      const L = t();
+      const r = RECIPES.find(item => item.id === activeRecipeId);
+      if (!r) return;
+      const step = r.steps[cookStepIdx];
+      timerTotal = step.seconds;
+      timerLeft = step.seconds;
+
+      document.getElementById('cook-step-header').textContent = L.stepOf(cookStepIdx + 1, r.steps.length);
+      document.getElementById('cook-progress').innerHTML = r.steps.map((_, idx) => {
+        const cls = idx < cookStepIdx ? 'done' : (idx === cookStepIdx ? 'current' : '');
+        return `<div class="cook-progress-seg ${cls}"></div>`;
+      }).join('');
+
+      const isLast = cookStepIdx === r.steps.length - 1;
+      const nextStep = !isLast ? r.steps[cookStepIdx + 1] : null;
+      const nextBtnText = isLast
+        ? L.finishCooking
+        : `${L.nextStepPrefix} ${getStepTitle(nextStep)} →`;
+      const circumference = 2 * Math.PI * 52;
+      const tipText = getStepTip(step);
+
+      document.getElementById('cook-content').innerHTML = `
+        <div class="cook-visual">${renderMedia(step.photo || r.photo, getStepTitle(step), r.art)}</div>
+
+        <div class="cook-instruction-card">
+          <span class="cook-step-badge">${cookStepIdx + 1}. ${escapeHtml(getStepTitle(step))}</span>
+          <div class="cook-step-text">${escapeHtml(getStepText(step))}</div>
+          ${tipText ? `<div class="cook-tip">${escapeHtml(tipText)}</div>` : ''}
+        </div>
+
+        <div class="timer-wrapper">
+          <div class="timer-circle-box">
+            <svg class="timer-svg" viewBox="0 0 120 120">
+              <circle class="timer-bg-ring" cx="60" cy="60" r="52"></circle>
+              <circle class="timer-fg-ring" id="timer-ring" cx="60" cy="60" r="52"
+                stroke-dasharray="${circumference}" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-display">
+              <div class="timer-digits" id="timer-digits">${formatTime(timerLeft)}</div>
+              <div class="timer-sub" id="timer-status">${L.timerLabel}</div>
+            </div>
+          </div>
+
+          <div class="timer-controls-row">
+            <button class="timer-ctrl-btn" id="timer-reset-btn" aria-label="Reset timer" title="Reset">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            </button>
+            <button class="timer-ctrl-btn primary" id="timer-toggle-btn" aria-label="Play or pause timer">
+              <svg id="timer-play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <button class="timer-ctrl-btn" id="timer-skip-btn" aria-label="Skip to next step" title="Skip step">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="cook-next-btn">${escapeHtml(nextBtnText)}</button>
+      `;
+
+      document.getElementById('timer-toggle-btn').addEventListener('click', toggleCookTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', () => {
+        stopTimer();
+        timerLeft = timerTotal;
+        updateTimerUI();
+      });
+
+      const goNext = () => {
+        stopTimer();
+        if (isLast) {
+          showToast(t().toasts.enjoy(getRecipeTitle(r)));
+          openRecipeDetail(r.id, detailReturnTab);
+        } else {
+          cookStepIdx++;
+          renderCookStep();
+        }
+      };
+
+      document.getElementById('timer-skip-btn').addEventListener('click', goNext);
+      document.getElementById('cook-next-btn').addEventListener('click', goNext);
+    }
+
+    function toggleCookTimer() {
+      if (timerRunning) { stopTimer(); updateTimerUI(); return; }
+      if (timerLeft <= 0) timerLeft = timerTotal;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timerLeft--;
+        if (timerLeft <= 0) {
+          timerLeft = 0;
+          stopTimer();
+          showToast(t().toasts.timerDone);
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const L = t();
+      const digits = document.getElementById('timer-digits');
+      const status = document.getElementById('timer-status');
+      const ring = document.getElementById('timer-ring');
+      const icon = document.getElementById('timer-play-icon');
+      if (!digits || !ring) return;
+
+      const circumference = 2 * Math.PI * 52;
+      const ratio = timerTotal > 0 ? (timerTotal - timerLeft) / timerTotal : 1;
+      ring.style.strokeDashoffset = (circumference * ratio).toFixed(2);
+      ring.classList.toggle('finished', timerLeft === 0);
+      digits.textContent = formatTime(timerLeft);
+      status.textContent = timerLeft === 0 ? L.done : (timerRunning ? L.running : L.paused);
+      icon.innerHTML = timerRunning
+        ? `<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>`
+        : `<polygon points="6 4 20 12 6 20 6 4"/>`;
+    }
+
+    /* ============================================================
+       10. SCREEN 2: AI ASSISTANT / WHAT TO COOK
+       ============================================================ */
+    function renderWhatToCook() {
+      const L = t();
+      const grid = document.getElementById('fridge-grid');
+      const inStockSet = new Set(state.pantryInStock);
+      const fridgeItems = Object.values(INGREDIENTS).filter(i => i.fridge);
+
+      grid.innerHTML = fridgeItems.map(ing => {
+        const selected = inStockSet.has(ing.id);
+        return `
+          <div class="fridge-item ${selected ? 'selected' : ''}" data-ing-id="${ing.id}" role="checkbox" aria-checked="${selected}">
+            <span class="custom-check ${selected ? 'checked-box' : ''}">
+              ${selected ? checkIconSVG() : ''}
+            </span>
+            <span class="fridge-label">${getIngredientName(ing.id)}</span>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.fridge-item').forEach(el => {
+        el.addEventListener('click', () => toggleFridgeIngredient(el.dataset.ingId));
+      });
+
+      document.getElementById('fridge-count').textContent = L.selectedCount(state.pantryInStock.length);
+      renderMatchResults();
+      renderChatMessages();
+    }
+
+    function toggleFridgeIngredient(ingId) {
+      const idx = state.pantryInStock.indexOf(ingId);
+      if (idx >= 0) {
+        state.pantryInStock.splice(idx, 1);
+      } else {
+        state.pantryInStock.push(ingId);
+        state.pantryUsed = state.pantryUsed.filter(id => id !== ingId);
+      }
+      saveState();
+      renderWhatToCook();
+    }
+
+    function getSortedMatches() {
+      return RECIPES.map(r => ({ recipe: r, ...getRecipeMatch(r) }))
+        .sort((a, b) => b.pct - a.pct || a.recipe.prepMin - b.recipe.prepMin);
+    }
+
+    function renderMatchResults() {
+      const L = t();
+      const matches = getSortedMatches();
+      const strongCount = matches.filter(m => m.pct >= 40).length;
+      document.getElementById('suggest-btn-label').textContent = L.suggestBtn(strongCount);
+      document.getElementById('match-summary-label').textContent = L.strongMatches(strongCount);
+
+      const listEl = document.getElementById('match-results-list');
+      listEl.innerHTML = matches.slice(0, 5).map(m => {
+        const costStr = formatPrice(recipeCost(m.recipe));
+        const missingNames = m.missing.map(id => getIngredientName(id).split(' ')[0]).slice(0, 2).join(', ');
+        return `
+          <div class="match-card" data-recipe-id="${m.recipe.id}">
+            <div class="match-thumb">${renderMedia(m.recipe.photo, getRecipeTitle(m.recipe), m.recipe.art)}</div>
+            <div class="match-info">
+              <div class="match-title">${getRecipeTitle(m.recipe)}</div>
+              <span class="match-pct ${m.pct < 50 ? 'low' : ''}">${m.pct}% ${L.matchTitle}</span>
+              <div class="match-sub">
+                ${m.recipe.prepMin} ${L.min} &bull; ${costStr}
+                ${m.missing.length === 0 ? `&bull; ${L.readyToCook}` : `&bull; ${L.needPrefix} ${missingNames}${m.missing.length > 2 ? '…' : ''}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.match-card').forEach(card => {
+        card.addEventListener('click', () => openRecipeDetail(card.dataset.recipeId, 'cook-suggest'));
+      });
+    }
+
+    function renderChatMessages() {
+      const L = t();
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = chatLog.map((msg, idx) => {
+        const content = msg.isWelcome ? escapeHtml(L.chatWelcome) : (msg.html || escapeHtml(msg.text));
+        let actionsHtml = '';
+        if (msg.actions && msg.actions.length) {
+          actionsHtml = `<div class="chat-action-row">${msg.actions.map((a, aIdx) =>
+            `<button class="chat-mini-btn ${a.style || ''}" data-msg="${idx}" data-act="${aIdx}">${escapeHtml(a.label)}</button>`
+          ).join('')}</div>`;
+        }
+        return `<div class="chat-bubble ${msg.role}">${content}${actionsHtml}</div>`;
+      }).join('');
+
+      box.querySelectorAll('.chat-mini-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = chatLog[Number(btn.dataset.msg)].actions[Number(btn.dataset.act)];
+          if (act && act.type === 'openRecipe') openRecipeDetail(act.recipeId, 'cook-suggest');
+          if (act && act.type === 'addMissing') {
+            const r = RECIPES.find(x => x.id === act.recipeId);
+            if (r) addMissingToList(r);
+          }
+        });
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function addMissingToList(recipe) {
+      const L = t();
+      const { missing } = getRecipeMatch(recipe);
+      let added = 0;
+      missing.forEach(id => {
+        const ing = INGREDIENTS[id];
+        if (!ing) return;
+        const existing = state.groceryList.find(i => i.id === id);
+        if (!existing) {
+          state.groceryList.push({ id: ing.id, price: ing.price, bought: false, fromRecipeId: recipe.id });
+          added++;
+        } else if (existing.bought) {
+          existing.bought = false;
+          added++;
+        }
+      });
+      saveState();
+      showToast(added > 0 ? L.toasts.addedMissing(added) : L.toasts.missingAlready);
+    }
+
+    function handleChatQuery(rawText) {
+      const query = rawText.trim();
+      if (!query) return;
+      const L = t();
+      chatLog.push({ role: 'user', text: query });
+
+      const q = query.toLowerCase();
+      const matches = getSortedMatches();
+      const top = matches[0];
+      const second = matches[1];
+      const inStockCount = state.pantryInStock.length;
+
+      let replyHtml = '';
+      let actions = [];
+
+      // Specific Uzbek dish intent
+      const dishMap = [
+        { rx: /(palov|plov|osh|плов|ош)/i, id: 'tashkent-palov' },
+        { rx: /(lagman|lag'mon|лагман)/i, id: 'quick-lagman' },
+        { rx: /(somsa|samsa|самса)/i, id: 'crispy-somsa' },
+        { rx: /(kazan|qozon|kebab|kabob|казан|кебаб)/i, id: 'kazan-kebab' },
+        { rx: /(mastava|мастава)/i, id: 'mastava' },
+        { rx: /(shakshuka|шакшука)/i, id: 'shakshuka' },
+        { rx: /(oat|suli|xurmo|овсян|финик)/i, id: 'date-oats' }
+      ];
+      const namedDish = dishMap.find(d => d.rx.test(q));
+      const isBuy = /(buy|missing|shop|grocery|sotib|kerak|xarid|купит|нужно|докупит)/i.test(q);
+      const isFast = /(15|fast|quick|tez|daq|быстр|мин)/i.test(q);
+      const isSoup = /(soup|sho'rva|suyuq|суп)/i.test(q);
+
+      if (namedDish) {
+        const m = matches.find(x => x.recipe.id === namedDish.id) || top;
+        const missNames = m.missing.map(id => getIngredientName(id));
+        replyHtml = L.chat.dishInfo(getRecipeTitle(m.recipe), m.pct, m.recipe.prepMin, formatPrice(recipeCost(m.recipe)), missNames);
+        actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: m.recipe.id });
+        if (m.missing.length > 0) actions.push({ label: L.chat.addMissingBtn(m.missing.length), style: 'orange', type: 'addMissing', recipeId: m.recipe.id });
+      } else if (isBuy) {
+        const nearMatch = matches.find(m => m.missing.length > 0 && m.missing.length <= 3) || top;
+        if (nearMatch.missing.length === 0) {
+          replyHtml = L.chat.allHave(getRecipeTitle(nearMatch.recipe));
+          actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: nearMatch.recipe.id });
+        } else {
+          const missList = nearMatch.missing.map(id => `${getIngredientName(id)} (${formatPrice(INGREDIENTS[id].price)})`).join(', ');
+          const missCost = formatPrice(nearMatch.missing.reduce((s, id) => s + INGREDIENTS[id].price, 0));
+          replyHtml = L.chat.toUnlock(getRecipeTitle(nearMatch.recipe), nearMatch.pct, missList, missCost);
+          actions.push({ label: L.chat.addMissingBtn(nearMatch.missing.length), style: 'orange', type: 'addMissing', recipeId: nearMatch.recipe.id });
+          actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: nearMatch.recipe.id });
+        }
+      } else if (isSoup) {
+        const soup = matches.find(m => m.recipe.categories.includes('Soups')) || top;
+        replyHtml = L.chat.soupPick(getRecipeTitle(soup.recipe), soup.pct, soup.recipe.prepMin, formatPrice(recipeCost(soup.recipe)));
+        actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: soup.recipe.id });
+      } else if (isFast) {
+        const fastTop = matches.find(m => m.recipe.prepMin <= 15) || top;
+        replyHtml = L.chat.fastPick(getRecipeTitle(fastTop.recipe), fastTop.pct, fastTop.recipe.prepMin, formatPrice(recipeCost(fastTop.recipe)));
+        actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: fastTop.recipe.id });
+      } else {
+        if (inStockCount === 0) {
+          replyHtml = L.chat.emptyPantry(getRecipeTitle(top.recipe), formatPrice(recipeCost(top.recipe)));
+          actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: top.recipe.id });
+        } else {
+          replyHtml = L.chat.topMatches(
+            inStockCount,
+            getRecipeTitle(top.recipe), top.pct, top.recipe.prepMin,
+            getRecipeTitle(second.recipe), second.pct, second.recipe.prepMin
+          );
+          actions.push({ label: L.chat.openRecipe, type: 'openRecipe', recipeId: top.recipe.id });
+          if (top.missing.length > 0) {
+            actions.push({ label: L.chat.addMissingBtn(top.missing.length), style: 'orange', type: 'addMissing', recipeId: top.recipe.id });
+          }
+        }
+      }
+
+      chatLog.push({ role: 'bot', html: replyHtml, actions });
+      renderChatMessages();
+    }
+
+    /* ============================================================
+       11. SCREEN 3: GROCERY LIST (UZS)
+       ============================================================ */
+    function renderGroceryList() {
+      const L = t();
+      const container = document.getElementById('grocery-items');
+      const items = state.groceryList;
+
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">${L.listEmpty}</div>`;
+      } else {
+        container.innerHTML = items.map((item, idx) => {
+          const fromRecipe = item.fromRecipeId ? RECIPES.find(r => r.id === item.fromRecipeId) : null;
+          const subText = item.bought
+            ? L.boughtAddedPantry
+            : (fromRecipe ? L.forRecipe(getRecipeTitle(fromRecipe)) : L.neededLabel);
+          return `
+            <div class="grocery-row ${item.bought ? 'bought' : ''}" data-idx="${idx}">
+              <span class="custom-check ${item.bought ? 'checked-box' : ''}">
+                ${item.bought ? checkIconSVG() : ''}
+              </span>
+              <div class="grocery-row-info">
+                <div class="grocery-name">${escapeHtml(getIngredientName(item.id))}</div>
+                <div class="grocery-sub">${escapeHtml(subText)}</div>
+              </div>
+              <div class="grocery-price">${formatPrice(item.price)}</div>
+              <button class="grocery-del" data-del="${idx}" aria-label="Remove item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.grocery-row').forEach(row => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('.grocery-del')) return;
+            toggleGroceryBought(Number(row.dataset.idx));
+          });
+        });
+
+        container.querySelectorAll('.grocery-del').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.groceryList.splice(Number(btn.dataset.del), 1);
+            saveState();
+            renderGroceryList();
+          });
+        });
+      }
+
+      const totalCost = items.reduce((sum, i) => sum + Number(i.price || 0), 0);
+      const boughtCount = items.filter(i => i.bought).length;
+      const remainingCost = items.filter(i => !i.bought).reduce((sum, i) => sum + Number(i.price || 0), 0);
+
+      document.getElementById('total-cost-amount').textContent = formatPrice(totalCost);
+      document.getElementById('total-cost-sub').textContent = items.length === 0
+        ? L.zeroItems
+        : L.boughtSummary(boughtCount, items.length, formatPrice(remainingCost));
+    }
+
+    function toggleGroceryBought(idx) {
+      const item = state.groceryList[idx];
+      if (!item) return;
+      item.bought = !item.bought;
+
+      if (item.bought) {
+        if (!state.pantryInStock.includes(item.id)) state.pantryInStock.push(item.id);
+        state.pantryUsed = state.pantryUsed.filter(id => id !== item.id);
+        showToast(t().toasts.boughtPantry(getIngredientName(item.id)));
+      } else {
+        state.pantryInStock = state.pantryInStock.filter(id => id !== item.id);
+      }
+
+      saveState();
+      renderGroceryList();
+    }
+
+    /* ============================================================
+       12. SCREEN 4: NEAREST MARKETS (GPS + CHORSU + LIVE NAV)
+       ============================================================ */
+    function renderMarkets() {
+      const L = t();
+      const sorted = getMarketsWithDistance();
+      const q = marketQuery.trim().toLowerCase();
+      const filtered = sorted.filter(m =>
+        !q || m.name.toLowerCase().includes(q) || m.brand.toLowerCase().includes(q)
+      );
+
+      let selected = filtered.find(m => m.id === state.selectedMarketId) || filtered[0] || sorted[0];
+      state.selectedMarketId = selected.id;
+
+      const statusEl = document.getElementById('loc-status');
+      if (state.userLoc.mode === 'gps') {
+        statusEl.textContent = L.gpsActive(state.userLoc.lat, state.userLoc.lng);
+      } else {
+        const area = TASHKENT_AREAS.find(a => a.id === state.userLoc.areaId) || TASHKENT_AREAS[0];
+        statusEl.textContent = L.areaActive(area.name[state.lang] || area.name.en);
+      }
+
+      const neededCount = state.groceryList.filter(i => !i.bought).length;
+      const isNavigating = state.navigatingMarketId === selected.id;
+
+      // Live Navigation active banner
+      const navWrap = document.getElementById('live-nav-wrap');
+      if (isNavigating) {
+        navWrap.innerHTML = `
+          <div class="live-nav-banner">
+            <div>
+              <div class="live-nav-title">${escapeHtml(L.navBannerTitle(selected.shortName))}</div>
+              <div class="live-nav-sub">${escapeHtml(L.navBannerSub(selected.kmStr, selected.walkMin, neededCount))}</div>
+            </div>
+            <button class="live-nav-stop" id="stop-nav-btn">${escapeHtml(L.stopNavBtn)}</button>
+          </div>
+        `;
+        document.getElementById('stop-nav-btn').addEventListener('click', () => {
+          state.navigatingMarketId = null;
+          saveState();
+          showToast(L.toasts.navStopped);
+          renderMarkets();
+        });
+      } else {
+        navWrap.innerHTML = '';
+      }
+
+      // Project user & stores onto Tashkent SVG map
+      const uPt = projectToMap(state.userLoc.lat, state.userLoc.lng);
+      const selPt = projectToMap(selected.lat, selected.lng);
+      const midX = Math.round((uPt.x + selPt.x) / 2);
+
+      const mapEl = document.getElementById('market-map');
+      mapEl.innerHTML = `
+        <svg viewBox="0 0 360 265" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="265" fill="#EFECE3"/>
+          <!-- Anhor Canal & Parks -->
+          <path d="M134 0 Q148 70 124 140 T98 265 L78 265 Q106 140 128 70 T114 0 Z" fill="#D5E7F0"/>
+          <rect x="205" y="18" width="128" height="44" rx="12" fill="#DCEAD9"/>
+          <rect x="18" y="180" width="70" height="62" rx="10" fill="#DCEAD9"/>
+          <!-- City Blocks -->
+          <rect x="18" y="24" width="80" height="58" rx="8" fill="#E6E1D6"/>
+          <rect x="148" y="76" width="84" height="54" rx="8" fill="#E6E1D6"/>
+          <rect x="248" y="80" width="92" height="64" rx="8" fill="#E6E1D6"/>
+          <rect x="148" y="150" width="88" height="86" rx="8" fill="#E6E1D6"/>
+          <rect x="252" y="164" width="86" height="72" rx="8" fill="#E6E1D6"/>
+          <!-- Main Avenues -->
+          <g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">
+            <line x1="0" y1="70" x2="360" y2="70"/>
+            <line x1="0" y1="142" x2="360" y2="142"/>
+            <line x1="0" y1="214" x2="360" y2="214"/>
+            <line x1="68" y1="0" x2="68" y2="265"/>
+            <line x1="176" y1="0" x2="176" y2="265"/>
+            <line x1="276" y1="0" x2="276" y2="265"/>
+          </g>
+          <!-- Active Dashed Route Line -->
+          <path class="map-route-path" d="M ${uPt.x} ${uPt.y} L ${midX} ${uPt.y} L ${midX} ${selPt.y} L ${selPt.x} ${selPt.y}"
+                fill="none" stroke="${isNavigating ? '#C2410C' : '#14532D'}" stroke-width="4.2" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- User Live Location Dot -->
+          <circle cx="${uPt.x}" cy="${uPt.y}" r="16" fill="#3B82F6" opacity="0.24"/>
+          <circle cx="${uPt.x}" cy="${uPt.y}" r="7" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.8"/>
+          <rect x="${Math.max(8, Math.min(282, uPt.x - 36))}" y="${Math.min(242, uPt.y + 12)}" width="72" height="17" rx="8.5" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+          <text x="${Math.max(44, Math.min(318, uPt.x))}" y="${Math.min(254, uPt.y + 24)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1E3A8A">${escapeHtml(L.myLocation)}</text>
+          <!-- Store Pins -->
+          ${filtered.map(m => {
+            const pt = projectToMap(m.lat, m.lng);
+            const isSel = m.id === selected.id;
+            const fill = isSel ? '#C2410C' : '#14532D';
+            const label = `${m.shortName} (${m.kmStr} km)`;
+            const lx = Math.max(62, Math.min(298, pt.x));
+            return `
+              <g class="map-pin-group" data-market-id="${m.id}">
+                <rect x="${lx - 58}" y="${pt.y - 43}" width="116" height="22" rx="11" fill="#FFFFFF" stroke="${fill}" stroke-width="${isSel ? '2' : '1.4'}"/>
+                <text x="${lx}" y="${pt.y - 28}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#18231B">${escapeHtml(label)}</text>
+                <path d="M${pt.x} ${pt.y} C${pt.x - 10} ${pt.y - 10} ${pt.x - 10} ${pt.y - 22} ${pt.x} ${pt.y - 22} C${pt.x + 10} ${pt.y - 22} ${pt.x + 10} ${pt.y - 10} ${pt.x} ${pt.y} Z" fill="${fill}" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="${pt.x}" cy="${pt.y - 13}" r="3.2" fill="#FFFFFF"/>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      mapEl.querySelectorAll('.map-pin-group').forEach(pin => {
+        pin.addEventListener('click', () => {
+          state.selectedMarketId = pin.dataset.marketId;
+          saveState();
+          renderMarkets();
+        });
+      });
+
+      document.getElementById('market-rec-card-wrap').innerHTML = `
+        <div class="market-rec-card">
+          <div class="market-rec-header">
+            <div>
+              <div class="market-name">${escapeHtml(selected.name)}</div>
+              <div class="market-meta">${L.kmAway(selected.kmStr)} &bull; ${L.minWalk(selected.walkMin)} &bull; ${selected.rating} &#9733;</div>
+            </div>
+            <span class="halal-badge">${selected.tag[state.lang] || selected.tag.en}</span>
+          </div>
+          <div class="market-stock-ok">
+            ${checkIconSVG()}
+            <span>${L.allInStock(neededCount)}</span>
+          </div>
+          <button class="btn ${isNavigating ? 'btn-primary' : 'btn-orange'}" id="start-nav-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            ${isNavigating ? L.navActiveBtn : L.startNavBtn}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('start-nav-btn').addEventListener('click', () => {
+        if (state.navigatingMarketId === selected.id) {
+          state.navigatingMarketId = null;
+          showToast(L.toasts.navStopped);
+        } else {
+          state.navigatingMarketId = selected.id;
+          showToast(L.toasts.navStarted(selected.shortName, selected.walkMin));
+        }
+        saveState();
+        renderMarkets();
+      });
+
+      const miniList = document.getElementById('market-mini-list');
+      miniList.innerHTML = filtered.map(m => `
+        <div class="market-mini-row ${m.id === selected.id ? 'active' : ''}" data-market-id="${m.id}">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--text-main);">${escapeHtml(m.name)}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${L.kmAway(m.kmStr)} &bull; ${L.minWalk(m.walkMin)} &bull; ${m.hours}</div>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;color:${m.id === state.navigatingMarketId ? 'var(--orange)' : 'var(--forest)'};white-space:nowrap;">${m.id === state.navigatingMarketId ? L.selectedLabel : L.viewLabel}</span>
+        </div>
+      `).join('');
+
+      miniList.querySelectorAll('.market-mini-row').forEach(row => {
+        row.addEventListener('click', () => {
+          state.selectedMarketId = row.dataset.marketId;
+          saveState();
+          renderMarkets();
+        });
+      });
+    }
+
+    function locateUserGPS() {
+      const L = t();
+      const btnLabel = document.getElementById('t-locate-btn');
+      if (!navigator.geolocation) {
+        showToast(L.gpsDenied);
+        return;
+      }
+      btnLabel.textContent = L.locatingBtn;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.userLoc = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            mode: 'gps',
+            areaId: state.userLoc.areaId
+          };
+          state.selectedMarketId = null;
+          saveState();
+          btnLabel.textContent = t().locateBtn;
+          showToast(t().toasts.gpsFound);
+          renderMarkets();
+        },
+        () => {
+          btnLabel.textContent = t().locateBtn;
+          showToast(t().gpsDenied);
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+      );
+    }
+
+    /* ============================================================
+       13. SCREEN 5: PANTRY (MEMORY)
+       ============================================================ */
+    function renderPantry() {
+      const L = t();
+      document.getElementById('pantry-instock-count').textContent = state.pantryInStock.length;
+      document.getElementById('pantry-used-count').textContent = state.pantryUsed.length;
+
+      const inStockEl = document.getElementById('pantry-instock-list');
+      if (!state.pantryInStock.length) {
+        inStockEl.innerHTML = `<div class="empty-state">${L.pantryInStockEmpty}</div>`;
+      } else {
+        inStockEl.innerHTML = state.pantryInStock.map(id => `
+          <div class="pantry-row in-stock-row">
+            <div>
+              <div class="pantry-item-name">${escapeHtml(getIngredientName(id))}</div>
+              <div class="pantry-item-sub">${L.inStockWord} &bull; ${formatPrice(getIngredientPrice(id))}</div>
+            </div>
+            <button class="btn btn-sage btn-sm" data-mark-used="${id}">${L.markUsedBtn}</button>
+          </div>
+        `).join('');
+
+        inStockEl.querySelectorAll('[data-mark-used]').forEach(btn => {
+          btn.addEventListener('click', () => markPantryItemUsed(btn.dataset.markUsed));
+        });
+      }
+
+      const usedEl = document.getElementById('pantry-used-list');
+      if (!state.pantryUsed.length) {
+        usedEl.innerHTML = `<div class="empty-state">${L.pantryUsedEmpty}</div>`;
+      } else {
+        usedEl.innerHTML = state.pantryUsed.map(id => `
+          <div class="pantry-row used-row">
+            <div>
+              <div class="pantry-item-name">${escapeHtml(getIngredientName(id))}</div>
+              <div class="pantry-item-sub">${L.alreadyUsedWord} &bull; ${formatPrice(getIngredientPrice(id))}</div>
+            </div>
+            <button class="btn btn-orange btn-sm" data-readd="${id}">${L.readdListBtn}</button>
+          </div>
+        `).join('');
+
+        usedEl.querySelectorAll('[data-readd]').forEach(btn => {
+          btn.addEventListener('click', () => readdToGroceryList(btn.dataset.readd));
+        });
+      }
+    }
+
+    function markPantryItemUsed(id) {
+      state.pantryInStock = state.pantryInStock.filter(x => x !== id);
+      if (!state.pantryUsed.includes(id)) state.pantryUsed.unshift(id);
+      saveState();
+      showToast(t().toasts.markedUsed(getIngredientName(id)));
+      renderPantry();
+    }
+
+    function readdToGroceryList(id) {
+      const price = getIngredientPrice(id);
+      const existing = state.groceryList.find(i => i.id === id);
+      if (existing) {
+        existing.bought = false;
+      } else {
+        state.groceryList.push({ id, price, bought: false, fromRecipeId: null });
+      }
+      saveState();
+      showToast(t().toasts.readded(getIngredientName(id)));
+      renderPantry();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[s]);
+    }
+
+    /* ============================================================
+       14. EVENT WIRING & BOOT
+       ============================================================ */
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLanguageUI();
+      });
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('discover-search').addEventListener('input', (e) => {
+      discoverQuery = e.target.value;
+      renderDiscover();
+    });
+
+    document.querySelectorAll('#discover-filters .filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#discover-filters .filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.dataset.filter;
+        renderDiscover();
+      });
+    });
+
+    document.getElementById('detail-back-btn').addEventListener('click', () => switchTab(detailReturnTab));
+    document.getElementById('detail-fav-btn').addEventListener('click', () => {
+      if (!activeRecipeId) return;
+      const idx = state.favorites.indexOf(activeRecipeId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast(t().toasts.favRem);
+      } else {
+        state.favorites.push(activeRecipeId);
+        showToast(t().toasts.favAdd);
+      }
+      saveState();
+      document.getElementById('detail-fav-btn').classList.toggle('fav-active', state.favorites.includes(activeRecipeId));
+    });
+
+    document.getElementById('cook-back-btn').addEventListener('click', () => {
+      stopTimer();
+      openRecipeDetail(activeRecipeId, detailReturnTab);
+    });
+    document.getElementById('cook-close-btn').addEventListener('click', () => {
+      stopTimer();
+      switchTab(detailReturnTab);
+    });
+
+    document.getElementById('suggest-meal-btn').addEventListener('click', () => {
+      renderMatchResults();
+      document.getElementById('match-results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(t().toasts.updatedMatches);
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      handleChatQuery(input.value);
+      input.value = '';
+    });
+
+    document.getElementById('add-custom-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameIn = document.getElementById('custom-item-name');
+      const priceIn = document.getElementById('custom-item-price');
+      const name = nameIn.value.trim();
+      if (!name) return;
+      const price = Math.max(0, parseInt(priceIn.value, 10) || 15000);
+      const id = 'custom_' + name.toLowerCase().replace(/[^a-z0-9а-яёўқғҳ]+/gi, '_');
+      state.customItems[id] = { name, price };
+      state.groceryList.push({ id, customName: name, price, bought: false, fromRecipeId: null });
+      nameIn.value = '';
+      priceIn.value = '';
+      saveState();
+      renderGroceryList();
+      showToast(t().toasts.addedCustom(name));
+    });
+
+    document.getElementById('clear-bought-btn').addEventListener('click', () => {
+      const before = state.groceryList.length;
+      state.groceryList = state.groceryList.filter(i => !i.bought);
+      saveState();
+      renderGroceryList();
+      if (state.groceryList.length < before) showToast(t().toasts.clearedBought);
+    });
+
+    document.getElementById('find-market-btn').addEventListener('click', () => switchTab('markets'));
+    document.getElementById('locate-gps-btn').addEventListener('click', locateUserGPS);
+
+    document.getElementById('area-select').addEventListener('change', (e) => {
+      const area = TASHKENT_AREAS.find(a => a.id === e.target.value);
+      if (!area) return;
+      state.userLoc = { lat: area.lat, lng: area.lng, mode: 'area', areaId: area.id };
+      state.selectedMarketId = null;
+      saveState();
+      renderMarkets();
+    });
+
+    document.getElementById('market-search').addEventListener('input', (e) => {
+      marketQuery = e.target.value;
+      renderMarkets();
+    });
+
+    // Boot
+    updateNavBadges();
+    applyLanguageUI();
+  </script>
+</body>
+</html>
